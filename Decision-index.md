@@ -1,6 +1,6 @@
 # Decision index
 
-All decisions from the initial sprint, August 2026.
+All decisions from the initial sprint, Autumn 2026.
 
 | Decision | Status | Theme |
 |---|---|---|
