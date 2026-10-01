@@ -16,6 +16,3 @@ Each decision records what was decided, why a decision was needed, the options c
 
 See the [[Decision index]] for the full list with statuses.
 
-## About this record
-
-This is a snapshot of decisions from the initial sprint.
