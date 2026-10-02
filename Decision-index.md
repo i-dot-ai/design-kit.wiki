@@ -1,88 +1,298 @@
-# Decision index
-
 ## Summary
 
-| ID | Decision | Status | Source |
-|---|---|---|---|
-| [DS-004](#ds-004--we-will-use-govuk-frontend-as-our-basis) | We will use GOV.UK Frontend as our basis | Proposal | Design-system repo |
-| [DS-006](#ds-006--we-will-document-where-we-have-departed-from-govuk-frontend-and-why) | We will document where we have departed from GOV.UK Frontend and why | Proposal | Design-system repo |
-| [ADR-006](#adr-006--deviations-recorded-against-fixed-minimum-fields) | Deviations recorded against fixed minimum fields | ACCEPTED | Decision record draft |
-| [DS-007](#ds-007--we-will-record-deviations-as-answers-to-pain-points-rather-than-starting-places-for-products) | We will record deviations as answers to pain points rather than starting places for products | Proposal | Design-system repo |
-| [ADR-001](#adr-001--all-adapted-components-are-easily-reversible-to-gds) | All adapted components are easily reversible to GDS ⚠ | ACCEPTED | Decision record draft |
-| [ADR-002](#adr-002--bespoke-components-will-remain-in-any-conversion-to-full-gds) | Bespoke components will remain in any conversion to full GDS | ACCEPTED | Decision record draft |
-| [ADR-007](#adr-007--new-components-will-be-standalone-as-part-of-the-iai-kit) | New components will be standalone as part of the i.AI kit | ACCEPTED | Decision record draft |
-| [ADR-008](#adr-008--target-govuk-frontend-v650) | Target GOV.UK Frontend v6.5.0 | ACCEPTED | Decision record draft |
-| [ADR-004](#adr-004--theme-with-tokens-css-variables-not-hardcoded-values) | Theme with tokens (CSS variables), not hardcoded values ⚠ | ACCEPTED | Decision record draft |
-| [ADR-005](#adr-005--every-component-carries-a-provenance-tag) | Every component carries a provenance tag ⚠ | ACCEPTED | Decision record draft |
-| [ADR-013](#adr-013--the-kit-site-declares-what-is-canonical-and-what-is-derived) | The kit site declares what is canonical and what is derived ⚠ | ACCEPTED | Decision record draft |
-| [DS-008](#ds-008--we-will-develop-our-own-component-library-based-on-govuk-frontend) | We will develop our own component library based on GOV.UK Frontend | Proposal | Design-system repo |
-| [ADR-010](#adr-010--component-library-to-start-with-html) | Component library to start with HTML ⚠ | ACCEPTED | Decision record draft |
-| [ADR-016](#adr-016--component-library-import-structure) | Component library: import structure | ACCEPTED | Decision record draft |
-| [CL-0001](#cl-0001--record-architecture-decisions) | Record architecture decisions | Accepted | Component-library repo |
-| [CL-0004](#cl-0004--gallery-folder-for-working-in-and-testing-components) | Gallery folder for working in and testing components ⚠ | Proposed | Component-library repo |
-| [CL-0005](#cl-0005--test-driven-agent-assisted-authoring) | Test driven, agent assisted authoring ⚠ | Proposed | Component-library repo |
-| [CL-0006](#cl-0006--match-govuk-tests) | Match GOV.UK tests | Proposed | Component-library repo |
-| [CL-0007](#cl-0007--iai-variant-tests) | i.AI variant tests ⚠ | Proposed | Component-library repo |
-| [CL-0008](#cl-0008--match-expected-html-tests-for-new-components) | Match expected HTML tests for new components | Proposed | Component-library repo |
-| [CL-0009](#cl-0009--behavioural-playwright-tests-for-new-components) | Behavioural Playwright tests for new components | Proposed | Component-library repo |
-| [CL-0010](#cl-0010--visual-regression-tests) | Visual regression tests | Proposed | Component-library repo |
-| [CL-0011](#cl-0011--accessibility-tests) | Accessibility tests ⚠ | Proposed | Component-library repo |
-| [ADR-017](#adr-017--agents-read-github-directly-no-mcp-for-now) | Agents read GitHub directly; no MCP for now | ACCEPTED | Decision record draft |
-| [ADR-023](#adr-023--the-kit-is-called-the-iai-design-kit) | The kit is called the i.AI Design Kit | ACCEPTED | Decision record draft |
-| [ADR-024](#adr-024--multiple-routes-into-the-kit-never-ai-only) | Multiple routes into the kit, never AI-only ⚠ | ACCEPTED | Decision record draft |
-| [IDR-001](#idr-001--design-to-build-follows-a-six-step-workflow) | Design-to-build follows a six-step workflow | PROPOSED | Decision record draft |
-| [IDR-016](#idr-016--content-principles-for-the-kit) | Content principles for the kit | ACCEPTED | Decision record draft |
-| [IDR-009](#idr-009--horizontal-layout-option) | Horizontal layout option | ACCEPTED | Decision record draft |
-| [IDR-012](#idr-012--external-public-page-and-internal-app-structure) | External public page and internal app structure ⚠ | ACCEPTED | Decision record draft |
-| [IDR-013](#idr-013--navigation-below-the-header-is-tailored-to-each-product) | Navigation below the header is tailored to each product ⚠ | ACCEPTED | Decision record draft |
-| [IDR-002](#idr-002--toggle-omits-disabled-states) | Toggle omits disabled states | ACCEPTED | Decision record draft |
-| [IDR-003](#idr-003--toggle-built-on-an-accessible-pattern-with-a-precedent) | Toggle built on an accessible pattern with a precedent | ACCEPTED | Decision record draft |
-| [IDR-005](#idr-005--card-prominence-and-interactivity-are-independent-axes) | Card prominence and interactivity are independent axes | PROPOSED | Decision record draft |
-| [IDR-006](#idr-006--clickable-cards-fill-on-hover) | Clickable cards fill on hover | ACCEPTED | Decision record draft |
-| [IDR-007](#idr-007--card-link-treatment) | Card link treatment | ACCEPTED | Decision record draft |
-| [IDR-008](#idr-008--card-icons-are-introduced-in-markup) | Card icons are introduced in markup | ACCEPTED | Decision record draft |
-| [IDR-010](#idr-010--adapted-components-subtle-variants) | Adapted components: subtle variants ⚠ | ACCEPTED | Decision record draft |
-| [IDR-014](#idr-014--tertiary-button-built-from-existing-styles) | Tertiary button built from existing styles | PROPOSED | Decision record draft |
-| [IDR-011](#idr-011--adapted-components-buttons) | Adapted components: buttons | SUPERSEDED by IDR-014 | Decision record draft |
+| ID | Decision | Status | Lives in | Source ID |
+|---|---|---|---|---|
+| [DK-001](#dk-001--well-brand-products-according-to-the-needs-of-their-users) | We'll brand products according to the needs of their users | ACCEPTED (2 October 2026) | Design kit site | SITE-1 |
+| [DK-002](#dk-002--well-use-an-adapted-version-of-the-govuk-design-system) | We'll use an adapted version of the GOV.UK Design System | ACCEPTED (2 October 2026) | Design kit site | SITE-2 |
+| [DK-003](#dk-003--well-only-extend-the-govuk-design-system-where-necessary) | We'll only extend the GOV.UK Design System where necessary | ACCEPTED (2 October 2026) | Design kit site | SITE-3 |
+| [DK-004](#dk-004--well-optimise-the-design-kit-for-use-by-ai-agents-as-well-as-humans) | We'll optimise the Design Kit for use by AI agents as well as humans | ACCEPTED (2 October 2026) | Design kit site | SITE-4 |
+| [DK-005](#dk-005--well-optimise-the-design-kit-for-designing-in-code-not-figma) | We'll optimise the Design Kit for designing in code, not Figma | ACCEPTED (2 October 2026) | Design kit site | SITE-5 |
+| [DK-006](#dk-006--well-provide-lightweight-framework-wrappers-around-plain-html) | We'll provide lightweight framework wrappers around plain HTML ⚠ | ACCEPTED (2 October 2026) | Design kit site | SITE-6 |
+| [DK-007](#dk-007--well-assume-that-the-design-kit-will-not-have-a-dedicated-team) | We'll assume that the Design Kit will not have a dedicated team | ACCEPTED (2 October 2026) | Design kit site | SITE-7 |
+| [DK-008](#dk-008--three-brands-how-each-brand-looks) | Three brands: how each brand looks | ACCEPTED | Wiki | ADR-018 |
+| [DK-009](#dk-009--typeface-by-brand) | Typeface by brand | ACCEPTED | Wiki | ADR-019 |
+| [DK-010](#dk-010--brand-is-the-product-name-header-footer-typeface-brand-colour-and-logo) | Brand is the product name, header, footer, typeface, brand colour and logo | ACCEPTED | Wiki | ADR-027 |
+| [DK-011](#dk-011--brand-is-the-product-name-header-font-brand-colour-and-logo) | Brand is the product name, header, font, brand colour and logo | ACCEPTED (2 October 2026), amended by DK-010 | Design-system repo | DS-003 |
+| [DK-012](#dk-012--the-iai-brand-is-a-corporate-brand-and-is-not-applied-to-product-interfaces) | The i.AI brand is a corporate brand and is not applied to product interfaces | SUPERSEDED by DK-001 | Design-system repo | DS-001 |
+| [DK-013](#dk-013--products-are-branded-either-govuk-or-a-government-department) | Products are branded either GOV.UK or a government department | SUPERSEDED by DK-001 | Design-system repo | DS-002 |
+| [DK-014](#dk-014--extend-govuk-by-adding-built-from-what-already-exists) | Extend GOV.UK by adding, built from what already exists | ACCEPTED | Wiki | ADR-025 |
+| [DK-015](#dk-015--we-will-adapt-govuk-frontend-to-meet-our-needs) | We will adapt GOV.UK Frontend to meet our needs | ACCEPTED (2 October 2026) | Design-system repo | DS-005 |
+| [DK-016](#dk-016--we-will-use-govuk-frontend-as-our-basis) | We will use GOV.UK Frontend as our basis | ACCEPTED (2 October 2026) | Design-system repo | DS-004 |
+| [DK-017](#dk-017--we-will-document-where-we-have-departed-from-govuk-frontend-and-why) | We will document where we have departed from GOV.UK Frontend and why | ACCEPTED (2 October 2026) | Design-system repo | DS-006 |
+| [DK-018](#dk-018--deviations-recorded-against-fixed-minimum-fields) | Deviations recorded against fixed minimum fields | ACCEPTED | Wiki | ADR-006 |
+| [DK-019](#dk-019--we-will-record-deviations-as-answers-to-pain-points-rather-than-starting-places-for-products) | We will record deviations as answers to pain points rather than starting places for products | ACCEPTED (2 October 2026) | Design-system repo | DS-007 |
+| [DK-020](#dk-020--all-adapted-components-are-easily-reversible-to-gds) | All adapted components are easily reversible to GDS | ACCEPTED | Wiki | ADR-001 |
+| [DK-021](#dk-021--bespoke-components-will-remain-in-any-conversion-to-full-gds) | Bespoke components will remain in any conversion to full GDS | ACCEPTED | Wiki | ADR-002 |
+| [DK-022](#dk-022--new-components-will-be-standalone-as-part-of-the-iai-kit) | New components will be standalone as part of the i.AI kit | ACCEPTED | Wiki | ADR-007 |
+| [DK-023](#dk-023--target-govuk-frontend-v650) | Target GOV.UK Frontend v6.5.0 | ACCEPTED | Wiki | ADR-008 |
+| [DK-024](#dk-024--theme-with-tokens-css-variables-not-hardcoded-values) | Theme with tokens (CSS variables), not hardcoded values | ACCEPTED | Wiki | ADR-004 |
+| [DK-025](#dk-025--components-are-standard-or-experimental) | Components are standard or experimental | ACCEPTED | Wiki | ADR-029 |
+| [DK-026](#dk-026--every-component-carries-a-provenance-tag) | Every component carries a provenance tag | SUPERSEDED by DK-025 | Wiki | ADR-005 |
+| [DK-027](#dk-027--the-kit-site-declares-what-is-canonical-and-what-is-derived) | The kit site declares what is canonical and what is derived | ACCEPTED | Wiki | ADR-013 |
+| [DK-028](#dk-028--we-will-develop-our-own-component-library-based-on-govuk-frontend) | We will develop our own component library based on GOV.UK Frontend | ACCEPTED (2 October 2026) | Design-system repo | DS-008 |
+| [DK-029](#dk-029--does-the-frontend-package-bundle-govuk-frontend-or-hold-only-the-iai-extensions) | Does the frontend package bundle GOV.UK Frontend, or hold only the i.AI extensions? | TO DECIDE | Wiki | ADR-031 |
+| [DK-030](#dk-030--combine-govuk-and-iai-css-and-js-into-individual-files) | Combine GOV.UK and i.AI CSS and JS into individual files ⚠ | ACCEPTED in the draft; in question (DK-029) | Wiki | ADR-012 |
+| [DK-031](#dk-031--we-will-hold-single-css-and-js-files-that-work-with-html-as-a-basis-of-the-component-library) | We will hold single CSS and JS files that work with HTML as a basis of the component library ⚠ | ACCEPTED (2 October 2026) | Design-system repo | DS-009 |
+| [DK-032](#dk-032--one-npm-package-for-central-css-and-js) | One npm package for central CSS and JS ⚠ | ACCEPTED (2 October 2026) | Component-library repo | CL-0002 |
+| [DK-033](#dk-033--which-frameworks-does-the-component-library-support) | Which frameworks does the component library support? | TO DECIDE | Wiki | ADR-032 |
+| [DK-034](#dk-034--are-iai-projects-built-in-astro) | Are i.AI projects built in Astro? | TO CONFIRM | Wiki | ADR-033 |
+| [DK-035](#dk-035--lightweight-framework-specific-wrappers) | Lightweight framework-specific wrappers ⚠ | ACCEPTED (2 October 2026) | Design-system repo | DS-010 |
+| [DK-036](#dk-036--light-framework-packages) | Light framework packages ⚠ | ACCEPTED (2 October 2026) | Component-library repo | CL-0003 |
+| [DK-037](#dk-037--component-library-react-is-the-first-framework-to-support-svelte-later) | Component library: React is the first framework to support, Svelte later | SUPERSEDED | Wiki | ADR-015 |
+| [DK-038](#dk-038--component-library-ships-as-an-npm-package) | Component library ships as an npm package | SUPERSEDED | Wiki | ADR-020 |
+| [DK-039](#dk-039--component-library-architecture-web-components-with-a-react-wrapper) | Component library architecture: Web Components with a React wrapper | SUPERSEDED by DK-006 and DK-044 | Wiki | ADR-011 |
+| [DK-040](#dk-040--component-library-to-start-with-html) | Component library to start with HTML ⚠ | ACCEPTED | Wiki | ADR-010 |
+| [DK-041](#dk-041--component-library-import-structure) | Component library: import structure | ACCEPTED | Wiki | ADR-016 |
+| [DK-042](#dk-042--record-architecture-decisions) | Record architecture decisions | ACCEPTED (2 October 2026) | Component-library repo | CL-0001 |
+| [DK-043](#dk-043--gallery-folder-for-working-in-and-testing-components) | Gallery folder for working in and testing components ⚠ | ACCEPTED (2 October 2026) | Component-library repo | CL-0004 |
+| [DK-044](#dk-044--test-driven-agent-assisted-authoring) | Test driven, agent assisted authoring ⚠ | ACCEPTED (2 October 2026) | Component-library repo | CL-0005 |
+| [DK-045](#dk-045--match-govuk-tests) | Match GOV.UK tests | ACCEPTED (2 October 2026) | Component-library repo | CL-0006 |
+| [DK-046](#dk-046--iai-variant-tests) | i.AI variant tests ⚠ | ACCEPTED (2 October 2026) | Component-library repo | CL-0007 |
+| [DK-047](#dk-047--match-expected-html-tests-for-new-components) | Match expected HTML tests for new components | ACCEPTED (2 October 2026) | Component-library repo | CL-0008 |
+| [DK-048](#dk-048--behavioural-playwright-tests-for-new-components) | Behavioural Playwright tests for new components | ACCEPTED (2 October 2026) | Component-library repo | CL-0009 |
+| [DK-049](#dk-049--visual-regression-tests) | Visual regression tests | ACCEPTED (2 October 2026) | Component-library repo | CL-0010 |
+| [DK-050](#dk-050--accessibility-tests) | Accessibility tests | ACCEPTED (2 October 2026) | Component-library repo | CL-0011 |
+| [DK-051](#dk-051--which-class-prefix-do-iai-additions-use) | Which class prefix do i.AI additions use? | TO DECIDE | Wiki | ADR-034 |
+| [DK-052](#dk-052--components-meet-wcag-22-aa) | Components meet WCAG 2.2 AA | ACCEPTED | Wiki | ADR-035 |
+| [DK-053](#dk-053--agents-read-github-directly-no-mcp-for-now) | Agents read GitHub directly; no MCP for now | ACCEPTED | Wiki | ADR-017 |
+| [DK-054](#dk-054--the-kit-is-called-the-iai-design-kit) | The kit is called the i.AI Design Kit | ACCEPTED | Wiki | ADR-023 |
+| [DK-055](#dk-055--multiple-routes-into-the-kit-never-ai-only) | Multiple routes into the kit, never AI-only | ACCEPTED | Wiki | ADR-024 |
+| [DK-056](#dk-056--design-to-build-follows-a-six-step-workflow) | Design-to-build follows a six-step workflow | ACCEPTED (2 October 2026) | Wiki | IDR-001 |
+| [DK-057](#dk-057--we-will-target-the-three-routes-used-in-iai) | We will target the three routes used in i.AI | ACCEPTED (2 October 2026) | Design-system repo | DS-012 |
+| [DK-058](#dk-058--design-to-build-workflows-and-the-three-routes-the-kit-serves) | Design-to-build workflows and the three routes the kit serves | SUPERSEDED by DK-057 | Wiki | IDR-015 |
+| [DK-059](#dk-059--all-three-design-to-build-workflows-are-formally-supported) | All three design-to-build workflows are formally supported | SUPERSEDED by DK-057 | Wiki | IDR-004 |
+| [DK-060](#dk-060--content-principles-for-the-kit) | Content principles for the kit | ACCEPTED | Wiki | IDR-016 |
+| [DK-061](#dk-061--information-density-is-solved-per-product-through-layout-patterns) | Information density is solved per product through layout patterns | ACCEPTED | Wiki | ADR-028 |
+| [DK-062](#dk-062--tighter-spacing-and-higher-information-density) | Tighter spacing and higher information density | SUPERSEDED by DK-061 | Wiki | ADR-003 |
+| [DK-063](#dk-063--one-thing-per-page-in-app-style-products) | One thing per page in app-style products | TO DECIDE | Wiki | ADR-030 |
+| [DK-064](#dk-064--horizontal-layout-option) | Horizontal layout option | ACCEPTED | Wiki | IDR-009 |
+| [DK-065](#dk-065--external-public-page-and-internal-app-structure) | External public page and internal app structure | ACCEPTED | Wiki | IDR-012 |
+| [DK-066](#dk-066--navigation-below-the-header-is-tailored-to-each-product) | Navigation below the header is tailored to each product | ACCEPTED | Wiki | IDR-013 |
+| [DK-067](#dk-067--toggle-omits-disabled-states) | Toggle omits disabled states | ACCEPTED | Wiki | IDR-002 |
+| [DK-068](#dk-068--toggle-built-on-an-accessible-pattern-with-a-precedent) | Toggle built on an accessible pattern with a precedent | ACCEPTED | Wiki | IDR-003 |
+| [DK-069](#dk-069--card-prominence-and-interactivity-are-independent-axes) | Card prominence and interactivity are independent axes | ACCEPTED (2 October 2026) | Wiki | IDR-005 |
+| [DK-070](#dk-070--clickable-cards-fill-on-hover) | Clickable cards fill on hover | ACCEPTED | Wiki | IDR-006 |
+| [DK-071](#dk-071--card-link-treatment) | Card link treatment | ACCEPTED | Wiki | IDR-007 |
+| [DK-072](#dk-072--card-icons-are-introduced-in-markup) | Card icons are introduced in markup | ACCEPTED | Wiki | IDR-008 |
+| [DK-073](#dk-073--adapted-components-subtle-variants) | Adapted components: subtle variants | ACCEPTED | Wiki | IDR-010 |
+| [DK-074](#dk-074--tertiary-button-built-from-existing-styles) | Tertiary button built from existing styles | ACCEPTED (2 October 2026) | Wiki | IDR-014 |
+| [DK-075](#dk-075--adapted-components-buttons) | Adapted components: buttons | SUPERSEDED by DK-074 | Wiki | IDR-011 |
+| [DK-076](#dk-076--federated-high-trust-contribution-model) | Federated, high-trust contribution model | ACCEPTED | Wiki | ADR-021 |
+| [DK-077](#dk-077--we-will-design-a-maintenance-model-that-does-not-require-a-dedicated-team) | We will design a maintenance model that does not require a dedicated team | ACCEPTED (2 October 2026) | Design-system repo | DS-013 |
+| [DK-078](#dk-078--current-decisions-are-accepted-as-of-2-october-2026) | Current decisions are accepted as of 2 October 2026 | ACCEPTED | Wiki | ADR-036 |
+| [DK-079](#dk-079--one-numbering-scheme-for-all-decisions) | One numbering scheme for all decisions | ACCEPTED | Wiki | ADR-037 |
+| [DK-080](#dk-080--the-site-carries-product-team-decisions-the-wiki-indexes-all-decisions) | The site carries product-team decisions; the wiki indexes all decisions | ACCEPTED | Wiki | ADR-026 |
+| [DK-081](#dk-081--we-will-publish-all-guidance-and-rationale-on-the-design-kit-website) | We will publish all guidance and rationale on the design kit website | ACCEPTED (2 October 2026), partly superseded by DK-080 | Design-system repo | DS-011 |
+| [DK-082](#dk-082--the-kit-is-written-once-for-both-human-and-agent-readers) | The kit is written once for both human and agent readers | ACCEPTED | Wiki | ADR-014 |
+| [DK-083](#dk-083--decision-record-lives-in-the-repo-wiki) | Decision record lives in the repo wiki | SUPERSEDED by DK-080 | Wiki | ADR-022 |
 
-⚠ means one clause is pending a decision that is held back.
+⚠ means one clause is pending a decision that is still to be made or confirmed.
+
+---
+
+## Decisions published on the design kit site
+
+These are the seven main decisions that apply to i.AI product teams (DK-080). They are published at `/principles/decision-record` on the site. The site page has no statuses or numbers; the SITE- numbers are used only in this wiki.
+
+### DK-001 — We'll brand products according to the needs of their users
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-1
+
+**Summary.** Each product is branded according to the needs of its users. A product that is part of a public service on GOV.UK, or for use across the civil service, is branded GOV.UK. A product for internal use in a department is branded as that department. Internal i.AI products, early experiments from i.AI, and sites that promote i.AI as an organisation can be branded i.AI.
+
+**Related.** DK-012, DK-013, DK-011, DK-008.
+
+**Wiki note.** Supersedes DK-012 and DK-013 (resolved 2 October 2026). DK-008 sets how each brand looks.
+
+### DK-002 — We'll use an adapted version of the GOV.UK Design System
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-2
+
+**Summary.** We use an adapted version of the GOV.UK Design System, adding the styles, components and patterns we need to build and brand our products. Some products must be branded GOV.UK, so using the GOV.UK Design System everywhere is simpler.
+
+**Related.** DK-016, DK-015, DK-003.
+
+### DK-003 — We'll only extend the GOV.UK Design System where necessary
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-3
+
+**Summary.** We only add things to the Design Kit if they meet a currently unmet need. New components and patterns are built from existing styles. Existing styles are not changed unless they form part of a brand.
+
+**Related.** DK-014, DK-010, DK-017, DK-019, DK-073, DK-074.
+
+**Wiki note.** DK-014 holds the detail of how the kit extends GOV.UK. DK-062's spacing change for every brand conflicted with this decision and was superseded by DK-061 (resolved 2 October 2026).
+
+### DK-004 — We'll optimise the Design Kit for use by AI agents as well as humans
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-4
+
+**Summary.** The Design Kit is optimised for use by both humans and AI agents. AI helps small teams design in code and helps developers do design, but we do not want to build too much reliance on AI into our workflows.
+
+**Related.** DK-082, DK-053, DK-055.
+
+### DK-005 — We'll optimise the Design Kit for designing in code, not Figma
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-5
+
+**Summary.** The Design Kit is optimised for working in code. Figma is not supported. Designing in code lets us build, test and iterate faster, and maintaining a Figma version would need more resources than we have.
+
+**Related.** DK-057, DK-058, DK-053.
+
+**Wiki note.** The kit provides no Figma version and no Figma MCP (DK-053). Teams may still use Figma for visual exploration; the kit does not support it. DK-057's "not focusing on Figma for now" is firmer here (resolved 2 October 2026).
+
+### DK-006 — We'll provide lightweight framework wrappers around plain HTML
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-6
+
+**Summary.** Components are lightweight framework wrappers around plain HTML. Nunjucks versions were rejected because Nunjucks is not used in i.AI outside prototyping. Generating components in multiple frameworks was rejected as fragile. Supported frameworks: React, Svelte, Solid.js and Web Components.
+
+**Related.** DK-031, DK-035, DK-036, DK-044, DK-038.
+
+> **Pending (DK-033).** DK-036 (18 September) also lists Astro, and the code has an Astro package but no Web Components package. This decision (29 September) lists Web Components and not Astro.
+
+### DK-007 — We'll assume that the Design Kit will not have a dedicated team
+Status: ACCEPTED (2 October 2026) · Published on the site · Date: 29 September 2026 · Lives in: [design kit site, Principles → Decision record](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/principles/decision-record.mdx) · Source ID: SITE-7
+
+**Summary.** The Design Kit will not have a dedicated team. It is designed so that supporting, maintaining and contributing to it is shared across teams.
+
+**Related.** DK-077, DK-076.
+
+**Wiki note.** DK-076 holds the detail of the contribution and maintenance model. The site's [Contribute to the Design Kit](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/get-started/contribute-to-the-design-kit.mdx) and [Maintain the Design Kit](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/get-started/maintain-the-design-kit.mdx) pages carry it as guidance.
+
+---
+
+## Branding
+
+DK-001 sets which brand a product carries. DK-008 sets how each brand looks, and DK-009 sets the typeface.
+
+### DK-008 — Three brands: how each brand looks
+Status: ACCEPTED · Date: 4 and 23 September 2026, aligned with DK-001 and DK-010 on 2 October 2026 · Lives in: this wiki · Source ID: ADR-018
+
+**Context.** Products were placed on an implicit spectrum from close to GOV.UK to far from it, with no shared vocabulary. Experimental products carrying the GOV.UK brand create reputational risk.
+
+**Decision.** Brand is the six elements set out in DK-010: the product name, header, footer, typeface, brand colour and logo. Every product carries one of three brands, chosen by the needs of its users (DK-001), not by its stage: a prototype of a GOV.UK product carries GOV.UK branding.
+- **GOV.UK:** products that form part of a public service on GOV.UK, or are for use across the civil service. Blue header with the crown, GDS Transport (see DK-009), green buttons, and everything else as standard.
+- **i.AI:** internal i.AI products, early experiments from i.AI, and sites that promote i.AI as an organisation. Light header with the i.AI logo, Inter, and pink as the single brand colour (the closest pink in the GOV.UK palette). i.AI-branded products draw on selected elements of the i.AI corporate brand (logo, typeface and colour) and should feel part of the i.AI corporate brand family, without copying ai.gov.uk exactly.
+- **Departmental:** products for internal use in a specific department. The GOV.UK generic header with the department's logo, black by default, recoloured to the department's colour if they ask.
+
+All three brands run the same kit functionality. They differ by theme only.
+
+**Options considered.** Everything looks like GOV.UK · A bespoke theme for each department · One flexible template where the header, logo and colour are swapped.
+
+**Rationale.** GOV.UK's own guidance says the brand is carried by the header, typeface and header colour, and GOV.UK Frontend's generic header is designed to be customised in this way. One flexible template avoids building a frontend for every department. The i.AI logo works better on a light background.
+
+**Consequences.** The header component shows three versions (GOV.UK, i.AI, departmental), with guidance on adapting the departmental one. Branding guidance helps people choose a brand first, then shows how to apply it. The kit site is i.AI-branded and is the live example of this decision. ai.gov.uk will look like the odd one out for now. Pink must pass the contrast gate wherever it is used. DK-065's public page keeps the GDS header for every brand, which is a conscious exception for i.AI-branded products. Departments may reject a header-only change and ask for their own design system; this is a hypothesis to test on the first departmental product.
+
+Using the logo, typeface and colour from the corporate brand is a conscious departure from DK-012's reasoning that the corporate brand is for presenting i.AI as an organisation, not for products. Only these selected elements are used, not the full corporate brand.
+
+**Open.** How users respond to pink; it previously had internal pushback. Whether i.AI products keep standard blue links and green buttons, given GOV.UK brand guidance on using blue outside GOV.UK. Who decides which brand a new product carries.
+
+**History.** The principle that all brands share the same functionality and differ by theme only came from ADR-009 (draft numbering), which was removed from the draft. On 2 October 2026 the opening sentence, "In government, a brand is carried mainly by the header, the typeface and the primary colour, together with the logo", was replaced with a reference to DK-010, and the scope of each brand was reworded to match DK-001: the i.AI brand previously covered "experiments, and products for other audiences", and GOV.UK covered "products for the public or for civil servants".
+
+### DK-009 — Typeface by brand
+Status: ACCEPTED · Date: 24 September 2026, refined October 2026 · Lives in: this wiki · Source ID: ADR-019
+
+**Context.** The typeface was previously unresolved. GDS Transport is built into GOV.UK Frontend but is licensed for use on GOV.UK only.
+
+**Decision.**
+- **i.AI-branded products** use Inter, with the font stack Inter, Helvetica, Arial.
+- **GOV.UK-branded products on the GOV.UK domain** use GDS Transport through GOV.UK Frontend defaults, with no overrides and no other fallback such as SF Pro.
+- **Products that are not on the GOV.UK domain** use GOV.UK Frontend's fallback stack (Helvetica, Arial).
+
+**Options considered.** i.AI: Helvetica Neue (no download cost) · Inter (the corporate typeface). GOV.UK: GDS Transport everywhere · GDS Transport on the GOV.UK domain only.
+
+**Rationale.** Inter improves the experience for every user and completes the three primary brand elements: typeface, colour and logo. Helvetica Neue's advantages (no download, closer metrics) benefit the team only occasionally. The small risk of text reflowing when a product switches brand was accepted, because brand switches will be rare.
+
+**Consequences.** Inter adds a font download. Switching brand needs a layout check.
+
+**Open.** Confirm the GDS Transport and crown licensing position for civil servant tools hosted outside a GOV.UK service domain. The typeface for departmental products.
+
+### DK-010 — Brand is the product name, header, footer, typeface, brand colour and logo
+Status: ACCEPTED · Date: 2 October 2026 · Amends DK-011 · Lives in: this wiki · Source ID: ADR-027
+
+**Context.** Three sources defined brand differently. DK-011 listed the product name, header, font, brand colour and logo. DK-008 said brand is carried "mainly" by the header, typeface and primary colour, with the logo. DK-020 limited branding differences to the header, font and brand colour. Under DK-003, existing styles can only change if they form part of a brand, so this list decides what each brand may restyle.
+
+**Decision.** Brand is a closed list of six elements: the product name, the header, the footer, the typeface, the brand colour and the logo. Changing these is enough to move a product between the three brands (DK-001, DK-008). Nothing else counts as brand.
+
+**Options considered.** DK-011's list · DK-008's list without the product name · An open list ("mainly") decided case by case · DK-011's list with the footer added.
+
+**Rationale.** A closed list makes DK-003 checkable: a style change either touches one of these elements or it needs a case of its own. The footer carries brand marks just as the header does, so it changes with the brand.
+
+**Consequences.**
+- The footer component needs a version for each brand, as the header already does (DK-008).
+- DK-065's public page keeps the GDS header and footer for every brand, which remains a conscious exception for i.AI-branded products.
+- DK-011 in the design-system repo needs the footer added.
+- DK-020 and DK-008 now point to this list.
+
+**Open.** Whether "brand colour" extends to links and buttons in i.AI-branded and departmental products (see DK-008).
+
+### DK-011 — Brand is the product name, header, font, brand colour and logo
+Status: ACCEPTED (2 October 2026), amended by DK-010 · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/brand-is-header-font-colour-logo/index.mdx) · Source ID: DS-003
+
+**Summary.** Brand is the product name, header, font, brand colour and logo. Changing these is enough to move between brands, so all products can use GOV.UK Frontend. Cites the Service Manual's list of what a product outside GOV.UK must not do: identify as part of GOV.UK, use the crown or GOV.UK logotype, use GDS Transport, suggest it is an official government website if it is not, or use the GOV.UK brand colours.
+
+**Wiki note.** DK-010 adds the footer and makes the list closed. The repo file still says "proposal" and needs updating. Its context refers to two brands (DK-013), which DK-001 has superseded.
+
+**History.** First drafted on 15 September 2026 as "Brand is the header, the font, the brand colour and the logo. Nothing else counts as brand." Revised the same day to add the product name and the Service Manual list.
+
+### DK-012 — The i.AI brand is a corporate brand and is not applied to product interfaces
+Status: SUPERSEDED by DK-001 · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/corporate-brand-not-applied-to-products/index.mdx) · Source ID: DS-001
+
+**Summary.** The i.AI brand is our corporate brand, designed to present i.AI as a modern place to work. Products aim to be easy to use, accessible and trustworthy, so the i.AI brand is not used on the products we build.
+
+**Wiki note.** Superseded by DK-001, which allows i.AI-branded products, and by DK-008, which uses selected elements of the corporate brand. The repo file still says "proposal" and needs updating.
+
+### DK-013 — Products are branded either GOV.UK or a government department
+Status: SUPERSEDED by DK-001 · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/branding-determined-by-audience/index.mdx) · Source ID: DS-002
+
+**Summary.** Two brands, chosen by audience: a government department for products for one department's use (i.AI counts as a department, using the generic header), or GOV.UK for the general public or use across the public sector. The department brand is the default; experimental products start there and can switch later.
+
+**Wiki note.** Superseded by DK-001, which adds i.AI as a third brand and gives early experiments the i.AI brand. The repo file still says "proposal" and needs updating.
+
+**History.** First titled "Product branding is determined by audience"; retitled on 15 September 2026, when "can switch to GOV.UK later" became "can switch to a different department or GOV.UK later".
 
 ---
 
 ## GOV.UK Frontend as the basis
 
-### DS-004 — We will use GOV.UK Frontend as our basis
-Status: Proposal · Date: 4 September 2026 · Source: design-system repo, `build-from-govuk-frontend-first`
+### DK-014 — Extend GOV.UK by adding, built from what already exists
+Status: ACCEPTED · Date: 4 and 7 September 2026 · Lives in: this wiki · Detail behind DK-003 · Source ID: ADR-025
 
-**Context.** GOV.UK Frontend carries years of work on usability and accessibility, and gives products a familiar government feel that people trust. Starting from it means we do not repeat design work that has already been done, and it makes handing a product to another government department easier.
+**Context.** "Does it look like it was always in GOV.UK?" is too subjective a test. Teams were solving the same pain points repeatedly.
 
-It also means we avoid significant maintenance work involved in starting a design system from scratch.
+**Decision.** Every product starts from the GOV.UK Design System: both GOV.UK Frontend and its guidance and principles. The kit extends it by adding, not by changing the baseline. Styles (colour, borders, typography) are the fixed base and are reused. New components are assembled from existing styles, and new patterns from existing components. Where a product departs from GOV.UK, the departure is recorded as the answer to a specific pain point (DK-018). The kit site states this as three steps: use what exists; make something new only when you need to; consider contributing it back.
 
-It was felt that third party component libraries often have accessibility gaps which would require an audit and regular checks.
+**Options considered.** Adapt GOV.UK freely per product · A subjective "looks like GOV.UK" test · A layered rule (styles → components → patterns).
 
-**Decision.** We will use GOV.UK Frontend as our basis.
+**Rationale.** A layered rule replaces taste with something checkable and keeps the GOV.UK feel even where code changes are large. Building on GOV.UK makes i.AI a good citizen: we can share components and fixes with other departments, and take theirs.
 
-**Consequences.** We will need a system to keep track of changes that happen to GOV.UK Frontend.
+**Consequences.** Brand-new styles should be rare and need a strong case. The kit becomes the central register of product deviations. Where a pattern has already been solved, the kit can point to that product before the pattern is formalised. How components move from products into the kit is set out in DK-076.
 
-**Related.** ADR-001, ADR-008, CL-0006.
+**Wiki note.** DK-003 publishes the same rule, with one stated exception: existing styles can change where they form part of a brand (DK-010).
 
-**History.** First drafted on 15 September 2026 as "We will build from the GOV.UK Frontend first", then retitled and expanded the same day. Together with DS-005, it replaced the record "Adapt the GOV.UK Design System" of 24 August 2026 (see [Held back for resolution](#held-back-for-resolution)).
+### DK-015 — We will adapt GOV.UK Frontend to meet our needs
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/adapt-govuk-frontend-to-our-needs/index.mdx) · Source ID: DS-005
 
-### DS-006 — We will document where we have departed from GOV.UK Frontend and why
-Status: Proposal · Date: 4 September 2026 · Source: design-system repo, `document-departures-from-govuk`
+**Summary.** GOV.UK Frontend was made for informational websites and critical forms used rarely by the public. Our products are apps that civil servants use repeatedly for complex tasks, so we will adapt and extend GOV.UK Frontend to meet their needs.
 
-**Context.** Our starting point is GOV.UK, and we only move away from it when we need to.
+**Wiki note.** Consistent with DK-002 and DK-003: "adapt" means adding what products need, and changing existing styles only where they are part of a brand.
 
-Writing down each departure, and the reason for it, keeps a clear record of why a product differs from GOV.UK and helps others facing the same problem.
+**History.** Replaced, together with DK-016, the repo record "Adapt the GOV.UK Design System" (24 August 2026, deleted 15 September 2026). That record proposed adapting GOV.UK for three pain points: *one thing per page* (now DK-063), the *linear vertical layout* (now DK-064 and DK-066), and *components designed to draw attention* (now DK-073 and DK-074). On 15 September its own context was rewritten from "Every i.AI product that has used the GOV.UK Design System has needed to adapt it" to the current "apps" framing.
 
-**Decision.** We will document where we have departed from GOV.UK Frontend and why.
+### DK-016 — We will use GOV.UK Frontend as our basis
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/build-from-govuk-frontend-first/index.mdx) · Source ID: DS-004
 
-**Related.** ADR-006 sets the fields each departure is recorded against. DS-007.
+**Summary.** We will use GOV.UK Frontend as our basis.
+
+**Related.** DK-020, DK-023, DK-045.
+
+**History.** First drafted on 15 September 2026 as "We will build from the GOV.UK Frontend first", then retitled and expanded the same day. Together with DK-015, it replaced the record "Adapt the GOV.UK Design System" of 24 August 2026 (see DK-015).
+
+### DK-017 — We will document where we have departed from GOV.UK Frontend and why
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/document-departures-from-govuk/index.mdx) · Source ID: DS-006
+
+**Summary.** We will document where we have departed from GOV.UK Frontend and why.
+
+**Related.** DK-018 sets the fields each departure is recorded against. DK-019.
 
 **History.** Originally referred to "the GOV.UK Design System"; changed to "GOV.UK Frontend" on 15 September 2026.
 
-### ADR-006 — Deviations recorded against fixed minimum fields
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-018 — Deviations recorded against fixed minimum fields
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-006
 
 **Context.** Deviations recorded inconsistently cannot be aggregated, and aggregation is the entire point.
 
@@ -98,25 +308,19 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Discipline cost at the point of deviation, when the team is mid-build and least inclined to write things down. If the record is not kept, the deferred AI patterns phase loses its foundation.
 
-**Related.** DS-006, DS-007.
+**Related.** DK-017, DK-019.
 
-### DS-007 — We will record deviations as answers to pain points rather than starting places for products
-Status: Proposal · Date: 4 September 2026 · Source: design-system repo, `deviations-as-answers-to-pain-points`
+### DK-019 — We will record deviations as answers to pain points rather than starting places for products
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/deviations-as-answers-to-pain-points/index.mdx) · Source ID: DS-007
 
-**Context.** GOV.UK Frontend has been designed with ease of use as a grounding principle. Therefore, we only want to deviate from this where there is a real benefit to the usability of our apps.
+**Summary.** Departures from GOV.UK Frontend are recorded as answers to pain points, not as starting places for products. For example, a product should not start with a two panel layout, but can use one if a linear flow is making the app less usable.
 
-There often can be real benefits to the friction caused by trying to make a complex product work with GOV.UK Frontend in that simplifying the overall experience to work within GOV.UK can often bring the best benefits to the user.
-
-However, as stated in DS-005, we have a slightly different user base and will need to deviate at times. We also don't want to repeat design work where it has already been done in i.AI.
-
-**Decision.** We will record departures as answers to pain points rather than as starting places for products. For example, a product should not start with a two panel layout, but can use one if a linear flow is making the app less usable.
-
-**Related.** DS-006, ADR-006, IDR-009.
+**Related.** DK-017, DK-018, DK-064.
 
 **History.** On 18 September 2026 the example changed from "a product should not start with a side navigation, but can use one if a page is becoming too crowded" to the two panel layout example above.
 
-### ADR-001 — All adapted components are easily reversible to GDS
-Status: ACCEPTED · Date: August 2026, clarified October 2026 · Source: decision record draft
+### DK-020 — All adapted components are easily reversible to GDS
+Status: ACCEPTED · Date: August 2026, clarified October 2026 · Source: decision record draft · Source ID: ADR-001
 
 **Context.** Products must support three target states: standing alone as i.AI, handed over as a GOV.UK product, handed over for a department's own adaptation. Keeping all functionality built off GDS Frontend means moving between these states is technically easy and quick.
 
@@ -128,12 +332,12 @@ Status: ACCEPTED · Date: August 2026, clarified October 2026 · Source: decisio
 
 **Consequences.** This is the governing principle. It constrains every component build: no markup changes, no class renames, no structural departures from stock. "No further edits" is the exacting part.
 
-**Clarification October 2026.** This decision governs components. Page layout and navigation are patterns built from stock components and are outside its scope (see IDR-009 and IDR-013).
+**Clarification October 2026.** This decision governs components. Page layout and navigation are patterns built from stock components and are outside its scope (see DK-064 and DK-066).
 
-> **Pending (what counts as brand).** DS-003 also counts the product name and logo as brand. The list of "branding differences" above will follow whichever definition is agreed.
+**Amendment 2 October 2026.** "Header, font and brand colour changes" now means the brand elements listed in DK-010: product name, header, footer, typeface, brand colour and logo.
 
-### ADR-002 — Bespoke components will remain in any conversion to full GDS
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-021 — Bespoke components will remain in any conversion to full GDS
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-002
 
 **Context.** Otherwise when products move from i.AI to full GOV.UK they will break. Stating it without the limit would be a false promise to receiving departments. This is already being followed in Extract with the map component.
 
@@ -145,8 +349,10 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** A receiving department stripping the layer gets valid stock markup for As-is and Adapted components, and New components as they are. They inherit those or replace them. This should be stated in handover, not discovered. Current instances: toggle and card.
 
-### ADR-007 — New components will be standalone as part of the i.AI kit
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+**Wiki note.** The As-is, Adapted and New tags were superseded by DK-025 (standard or experimental). The principle stands; the toggle is now a standard component that has no GOV.UK equivalent.
+
+### DK-022 — New components will be standalone as part of the i.AI kit
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-007
 
 **Context.** The proof of concept with the card component's original build took DfE Frontend as its base. Removing a dependency on a base design system changes the component's architectural character.
 
@@ -156,10 +362,10 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Rationale.** More dependencies means more tracking and maintenance required. Implementing changes to multiple base systems would complicate implementation.
 
-**Consequences.** This eliminates reversibility by subtraction as an architectural guarantee for the card. There is no upstream layer to strip back to. A receiving department gets a component that is ours, not an adaptation from another design system. This is the clearest live instance of the floor described in ADR-002, and it is a genuine cost, not a technicality.
+**Consequences.** This eliminates reversibility by subtraction as an architectural guarantee for the card. There is no upstream layer to strip back to. A receiving department gets a component that is ours, not an adaptation from another design system. This is the clearest live instance of the floor described in DK-021, and it is a genuine cost, not a technicality.
 
-### ADR-008 — Target GOV.UK Frontend v6.5.0
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-023 — Target GOV.UK Frontend v6.5.0
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-008
 
 **Context.** Extends specific class names and variables which are version-bound.
 
@@ -171,14 +377,16 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Products on earlier versions may require some refactoring if upgrading to the i.AI design kit. Jonny to verify which version each of the eight repos is on. Until that is known, the adoption cost in the impact estimate is unevidenced. However, it is expected to be minimal.
 
-**Related.** CL-0006 provides the automated version check.
+**Related.** DK-045 provides the automated version check.
+
+**Open (2 October 2026).** Nothing enforces v6.5.0 yet. The component-library packages accept `govuk-frontend` 6 or later, and the kit site uses `^6.4.0`. Whether to pin a minimum of 6.5.0 or amend this decision to cover the v6 range has been left open.
 
 ---
 
-## Theming and provenance
+## Theming and component status
 
-### ADR-004 — Theme with tokens (CSS variables), not hardcoded values
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-024 — Theme with tokens (CSS variables), not hardcoded values
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-004
 
 **Context.** Themeability is only achievable if it is enforced from the first component. Retrofitting it means rebuilding everything.
 
@@ -194,10 +402,26 @@ We do not want to update the original GOV.UK Frontend components' variables, to 
 
 Original GOV.UK Frontend uses the link-colour variable for a lot more than just link colours; we have to work within this when theming i.AI-branded products.
 
-> **Pending (i.AI product brand).** The last consequence refers to "i.AI-branded products". It depends on whether an i.AI product brand exists.
+### DK-025 — Components are standard or experimental
+Status: ACCEPTED · Date to confirm · Supersedes DK-026 · Lives in: this wiki · Source ID: ADR-029
 
-### ADR-005 — Every component carries a provenance tag
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+**Decision.** Every component in the kit is either standard or experimental.
+- **Standard:** anything that exists in the GOV.UK Design System, and/or is a standard component in the real world but is not in the GOV.UK Design System (for example, the toggle). Standard components carry no label.
+- **Experimental:** components we have created but are less confident in (for example, an AI confidence score). Experimental components are labelled.
+
+**Options considered.** Three provenance tags: As-is, Adapted and New (DK-026) · Two statuses: standard and experimental.
+
+**Rationale.** The label tells people and agents where to take care. Whether a component came from GOV.UK matters less to a team than whether it is proven.
+
+**Consequences.**
+- There is no Adapted tag. Under DK-003, GOV.UK components are only extended with added variants or brand values, so they are standard.
+- The label describes confidence, not origin. DK-021 (bespoke components remain when a product converts to full GOV.UK) and DK-027 (provenance per artefact) relied on DK-026's tags; handover guidance now needs another way to show which standard components have no GOV.UK equivalent, such as the toggle.
+- DK-076's open question on component statuses and provenance tags is partly answered: the statuses are standard and experimental.
+
+**Open.** How a component moves from experimental to standard. How a receiving department tells which components have no GOV.UK equivalent (DK-021).
+
+### DK-026 — Every component carries a provenance tag
+Status: SUPERSEDED by DK-025 · Date: August 2026 · Lives in: this wiki · Source ID: ADR-005
 
 **Context.** A receiving department needs to know, per component, what they are inheriting and what stripping the layer would leave.
 
@@ -212,46 +436,172 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Tags must be maintained as GOV.UK Frontend changes upstream. A component tagged New today becomes Adapted when GOV.UK ships an equivalent, and nothing currently watches for that.
 
-> **Pending (adapt or extend; class prefix).** Whether "Adapted" (values changed) remains a category depends on the adapt-or-extend decision. How tags relate to class prefixes (`govuk-` or `iai-`) depends on the class prefix decision.
+**Why it was superseded.** The As-is, Adapted and New tags have been replaced by two statuses, standard and experimental (DK-025). Date of the change to confirm.
 
-### ADR-013 — The kit site declares what is canonical and what is derived
-Status: ACCEPTED · Date: August 2026, updated October 2026 · Source: decision record draft
 
-**Context.** ADR-014 names the site as the source of truth. That claim is worthless unless a reader arriving at a copy can tell it is a copy. The kit will exist at once in a design tool, in a package across eight repos, in pasted markup, in generated agent views, and in prototypes. Each looks authoritative in isolation. People resolve this by asking someone; agents cannot, and will treat a stale vendored copy as current.
+### DK-027 — The kit site declares what is canonical and what is derived
+Status: ACCEPTED · Date: August 2026, updated October 2026 · Source: decision record draft · Source ID: ADR-013
+
+**Context.** DK-082 names the site as the source of truth. That claim is worthless unless a reader arriving at a copy can tell it is a copy. The kit will exist at once in a design tool, in a package across eight repos, in pasted markup, in generated agent views, and in prototypes. Each looks authoritative in isolation. People resolve this by asking someone; agents cannot, and will treat a stale vendored copy as current.
 
 **Decision.** The kit site states on the site itself what is canonical, what is derived, and where each derived copy comes from. Provenance is published per artefact, not assumed.
 
 **Options considered.** Rely on convention · A single statement of canonical status on the front page · Per-artefact provenance published on the site · Machine-verifiable version stamps embedded in distributed artefacts.
 
-**Rationale.** Convention fails the moment someone outside the team encounters the kit, which is the handover case. A front-page statement does not help a reader who arrived at a component page or a vendored file. Per-artefact provenance answers the question where it arises. Version stamps are the stronger form and the target state, deferred only because they are a property of the distribution mechanism, which is not yet decided. This extends ADR-005: provenance tagging says what you inherit relative to GOV.UK Frontend; this says what you are looking at relative to the kit.
+**Rationale.** Convention fails the moment someone outside the team encounters the kit, which is the handover case. A front-page statement does not help a reader who arrived at a component page or a vendored file. Per-artefact provenance answers the question where it arises. Version stamps are the stronger form and the target state, deferred only because they are a property of the distribution mechanism, which is not yet decided. This extends DK-026: provenance tagging says what you inherit relative to GOV.UK Frontend; this says what you are looking at relative to the kit. (DK-026 has since been superseded by DK-025.)
 
 **Consequences.** The site becomes the register of where the kit legitimately lives, and nothing currently keeps that register accurate. Publishing provenance makes drift visible — a repo that is behind is publicly behind. Copy-paste distribution becomes the weakest route, since pasted markup carries no provenance and cannot be traced.
 
-**Update October 2026.** The distribution mechanism is now decided: an npm package (DS-008). Version stamps can move from target state to implementation. While research is under way there are two sites: the GOV.UK Prototype Kit site on Heroku is a research prototype, not canonical, and is the reference for updating the live kit site.
-
-> **Pending (distribution history; where decisions live).** How ADR-020 is recorded alongside DS-008 and CL-0002 is still being settled. The npm package itself is settled in DS-008. The context refers to ADR-014, which is held back with the question of where decisions live.
+**Update October 2026.** The distribution mechanism is now decided: an npm package (DK-028). Version stamps can move from target state to implementation. While research is under way there are two sites: the GOV.UK Prototype Kit site on Heroku is a research prototype, not canonical, and is the reference for updating the live kit site.
 
 ---
 
 ## Component library
 
-### DS-008 — We will develop our own component library based on GOV.UK Frontend
-Status: Proposal · Date: 4 September 2026 · Source: design-system repo, `develop-own-component-library`
+### DK-028 — We will develop our own component library based on GOV.UK Frontend
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/develop-own-component-library/index.mdx) · Source ID: DS-008
 
-**Context.** The branding and design decisions previously state many reasons for using GOV.UK Frontend as a basis. This should include the component library.
-
-However, as DS-005 mentions, we will need to extend GOV.UK Frontend. This includes adding extra components. Research into the components currently used across i.AI identified components already not covered.
-
-One barrier to using GOV.UK components previously has been complexity in using components in frontend languages other than Nunjucks or plain HTML.
-
-**Decision.** We will develop our own component library, based on GOV.UK Frontend and published as an npm package for the languages used in i.AI and recommended by i.AI frontend engineers.
-
-**Consequences.** We need to establish the technical approach to our component library. See DS-009 and DS-010 (both held back for resolution).
+**Summary.** We will develop our own component library based on GOV.UK Frontend, published as an npm package for the languages used in i.AI and recommended by i.AI frontend engineers.
 
 **History.** First drafted on 15 September 2026 as "published as an npm package"; "for the languages used in i.AI and recommended by i.AI frontend engineers" was added the same day.
 
-### ADR-010 — Component library to start with HTML
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-029 — Does the frontend package bundle GOV.UK Frontend, or hold only the i.AI extensions?
+Status: TO DECIDE · Raised: 2 October 2026 · Lives in: this wiki · Source ID: ADR-031
+
+**Context.** DK-030 (August 2026) combined GOV.UK and i.AI CSS and JS into one file each. DK-032 (18 September 2026) holds only the i.AI extensions, with govuk-frontend as a separate dependency. DK-031 fits either. The code follows DK-032: `component-library-frontend` and every framework package declare `govuk-frontend` as a peer dependency. The kit site's own build combines them in `frontend/src/styles/govuk.scss`, as DK-030 describes.
+
+**Options.** Extensions only, with govuk-frontend installed alongside (DK-032; what the code does) · Extensions-only packages plus a prebuilt combined CSS/JS file for plain-HTML products with no build step · Bundle govuk-frontend into the frontend package (DK-030).
+
+**Trade-off.** Bundling gives a three-step setup, a fixed import order and a fixed GOV.UK version, but i.AI must update the bundle whenever GOV.UK Frontend changes. Extensions only lets teams take GOV.UK fixes directly, but they must import files in the right order and use a compatible version (DK-023).
+
+**Decision.** Not yet made. Suggested owner: the engineers maintaining the component library.
+
+**Related.** DK-023, DK-030, DK-032, DK-031, DK-006.
+
+### DK-030 — Combine GOV.UK and i.AI CSS and JS into individual files
+Status: ACCEPTED in the draft; in question (DK-029) · Date: August 2026 · Lives in: this wiki · Source ID: ADR-012
+
+**Decision.** Combine the GOV.UK and the i.AI CSS and JS into respective single files.
+
+**Options considered.** Keep as separate files.
+
+**Rationale.** This simplifies the installation process from 4 steps to 3 and removes a point of failure where the style sheets are not imported in the right order. Also avoids mismatch of GOV.UK version which has been updated before we get a fix to i.AI extensions.
+
+**Consequences.** We are in charge of updating the i.AI CSS and JS when the GOV.UK version is updated.
+
+> **Pending (DK-029).** DK-032 and the component-library code hold only the extensions. The kit site's own build still combines them.
+
+### DK-031 — We will hold single CSS and JS files that work with HTML as a basis of the component library
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/single-css-and-js-files-html-basis/index.mdx) · Source ID: DS-009
+
+**Summary.** Like GOV.UK Frontend, the component library is based on single CSS and JavaScript files that work with plain HTML, so it can be used in any framework as long as the right HTML is rendered. i.AI engineers preferred this approach.
+
+**Related.** DK-006, DK-035, DK-040.
+
+> **Pending (DK-029).** "Single files" fits both a bundled and an extensions-only package.
+
+**History.** Title extended on 15 September 2026 from "…work with HTML as a basis" to "…as a basis of the component library".
+
+### DK-032 — One npm package for central CSS and JS
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0002-one-npm-package-for-central-css-and-js.md) · Source ID: CL-0002
+
+**Summary.** All CSS and JS needed for components lives in one package (`component-library-frontend`), holding only our extensions to govuk-frontend. Each component has its own SCSS file, packaged as one minified CSS file. Framework packages depend on govuk-frontend and component-library-frontend.
+
+> **Pending (DK-029).** Holding only the extensions conflicts with DK-030's combined file.
+
+### DK-033 — Which frameworks does the component library support?
+Status: TO DECIDE · Raised: 2 October 2026 · Lives in: this wiki · Source ID: ADR-032
+
+**Context.** The sources and the code disagree.
+
+| Source | React | Svelte | Solid | Web Components | Astro |
+|---|---|---|---|---|---|
+| DK-037 (Aug, superseded) | first | later | – | – | – |
+| DK-035 (15 Sept) | ✓ | ✓ | ✓ | ✓ | – |
+| DK-036 (18 Sept) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| DK-006 (29 Sept, published) | ✓ | ✓ | ✓ | ✓ | – |
+| Code, `packages/` (29 Sept) | ✓ | ✓ | ✓ | no package | ✓ |
+
+DK-043 counts five frameworks plus a central package; DK-044 refers to four framework versions.
+
+**Options.** Follow the code (React, Svelte, Solid, Astro) and update DK-006 and DK-035 · Follow DK-006 (React, Svelte, Solid, Web Components), adding a Web Components package and dropping Astro or treating it as a host for the other wrappers · Support all five (DK-036).
+
+**Decision.** Not yet made. Suggested owner: the engineers maintaining the component library. Whatever is decided, DK-006, DK-035, DK-036, DK-043 and DK-044 should then agree.
+
+**Related.** DK-006, DK-035, DK-036, DK-043, DK-044, DK-034.
+
+### DK-034 — Are i.AI projects built in Astro?
+Status: TO CONFIRM · Raised: 2 October 2026 · Lives in: this wiki · Source ID: ADR-033
+
+**Context.** DK-036's context states "Projects in i.AI should be built in Astro. Many are built in Next." No decision records this. The cookie cutter and the component-library gallery (DK-043) are both Astro projects, which suggests it is current practice. An earlier note referred to a "React over Astro" decision, which has not been found in any source.
+
+**Decision.** To be confirmed or removed by engineering. If confirmed, record when and by whom it was decided.
+
+**Related.** DK-036, DK-043, DK-033.
+
+### DK-035 — Lightweight framework-specific wrappers
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/lightweight-framework-wrappers/index.mdx) · Source ID: DS-010
+
+**Summary.** Lightweight, framework-specific wrappers on top of the shared CSS and JS, for the frameworks i.AI engineers use or are recommended to use: React, Svelte, Solid.js and Web Components. Most products are in React, a few use Web Components and one is in Svelte; the frontend team recommends Solid.js as a slimmer alternative to React.
+
+> **Pending (DK-033).** DK-036 and the code include Astro; the code has no Web Components package.
+
+**History.** First drafted on 15 September 2026 with the rationale "Thin wrappers… let each team use them in their own framework, while the plain HTML, CSS and JavaScript stay the single source of truth"; rewritten the same day to list the frameworks.
+
+### DK-036 — Light framework packages
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0003-light-framework-packages.md) · Source ID: CL-0003
+
+**Summary.** Lightweight framework wrappers are built for React, Solid, Svelte, Web Components and Astro to begin with, so the library is not too prescriptive to be used. Every component has to be built in all of them, which needs a maintainable approach.
+
+> **Pending (DK-033, DK-034).** Adds Astro to the list in DK-035 and DK-006. Its context says "Projects in i.AI should be built in Astro", which is not recorded as a decision.
+
+### DK-037 — Component library: React is the first framework to support, Svelte later
+Status: SUPERSEDED · Date: August 2026 · Lives in: this wiki · Source ID: ADR-015
+
+**Decision.** The first wrapper component library to be built is for React. A Svelte wrapper can come from work on Consult.
+
+**Why a decision was needed.** Designing for all languages at once will slow progress; a priority had to be chosen.
+
+**Options considered.** Designing for all languages that might be used. Force everyone to move to Svelte from React.
+
+**Rationale.** The only project which uses Svelte at the moment is Consult; this is currently being worked on by Ekin who is helping create the component library. Therefore, any benefit of sharing the Svelte version will not be felt in any current project yet. All other projects are either HTML or React based.
+
+**Consequences.** Svelte library will come later. Still a decision to be made to push engineers to a particular library.
+
+**Why it was superseded.** All framework wrappers are now built together (DK-035, DK-036, DK-006). Which frameworks is open in DK-033.
+
+### DK-038 — Component library ships as an npm package
+Status: SUPERSEDED · Date: 4–18 September 2026 · Lives in: this wiki · Now recorded in DK-028, DK-032, DK-036 and DK-044 · Source ID: ADR-020
+
+**Decision (as drafted).** The component library is distributed as a basic npm package. Components were first produced by a generator from a single HTML source (4 September). Those generated components are the basis of the package, but the generator is no longer used to build components.
+
+**Why a decision was needed.** Web Components could not be the core, because Safari does not support customised built-in elements; this breaks elements like tables, which need strict parent-child structure. On 4 September a shadcn-style generator was adopted that output React, Svelte and Solid wrappers from one HTML source, which teams copied into their repos with npx. Copied code carries no provenance and drifts from the source (DK-027).
+
+**Options considered.** Web Components with framework wrappers (DK-039) · Generator plus copying code into each repo · npm package.
+
+**Rationale.** A package gives one versioned source that teams update from, rather than code that is copied into each repo and edited locally.
+
+**Consequences.** Teams can no longer fix a component directly in their own repo; fixes go upstream through DK-076. The distribution question left open in DK-027 is now settled, so per-artefact version stamps can proceed.
+
+**Why it is a history entry.** The repos record the same move in more detail. DK-028 publishes the library as an npm package. DK-032 and DK-036 make it one central package plus one package per framework, not a single basic package. DK-044 (18 September) records the generator being dropped because its syntax grew too complex, in favour of AI-assisted authoring backed by tests. DK-006 (29 September) publishes the same reasoning. The date of the change is 18 September 2026. The claim that the generated components became the basis of the package is not in any repo source and is unconfirmed.
+
+### DK-039 — Component library architecture: Web Components with a React wrapper
+Status: SUPERSEDED by DK-006 and DK-044 · Date: August 2026 · Lives in: this wiki · Source ID: ADR-011
+
+**Decision.** Central JS and CSS files. Core components are authored as either HTML or Web Components when functionality is required (e.g. linking a hint with an aria-describedby). Where HTML structure is required for accessibility, pure HTML elements will not be wrapped in web components. A React wrapper is built first, to satisfy immediate project needs (see DK-037).
+
+**Why a decision was needed.** We currently have projects in Nunjucks, HTML, React and Svelte. There is a desire amongst the frontend team to move away from React due to the heavy overhead it brings in when not needed. A framework-native library would either serve a minority of products or require parallel implementations. The authoring format determines how the kit is distributed, maintained and consumed, so it had to be settled before components are built for reuse.
+
+**Options considered.** Framework-native React library only · HTML plus CSS with copy-in markup · Web Components as the authoring format, with per-framework wrappers · Parallel implementations per framework · Limiting people to only HTML components.
+
+**Rationale.** By starting with HTML and using web components for any functionality, we have a single place to update if needed for version updates to GOV.UK or general updates. Wrappers into React, Svelte or Solid for example then only need to be basic wrappers to class names. Safari does not support customised built-in components so we cannot have web components for every component but will need HTML for things like Table. React is wrapped first because the products with live delivery needs during this sprint are React, not because React has priority in the architecture (see DK-037).
+
+**Consequences.** The React wrapper is the only wrapper that exists initially. Every non-React repo either consumes the raw custom element or waits for a wrapper. Server-rendered and static-site products need checking against custom element hydration and progressive enhancement before adoption — GOV.UK Frontend's own progressive enhancement model assumes markup that works without JavaScript, and a Web Component does not by default.
+
+**Why it was superseded.** The Web Components core was never adopted. Components are lightweight framework wrappers around plain HTML (DK-006), authored with AI assistance and checked by tests (DK-044). Whether Web Components remain one of the wrappers is open in DK-033.
+
+### DK-040 — Component library to start with HTML
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-010
 
 **Context.** We need to decide which frameworks the component library supports, because that choice drives how the library is built and architected.
 
@@ -261,10 +611,10 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Frontend expertise is probably needed for adding new components to the design kit. However, we may be able to look at Claude skills to help with this.
 
-> **Pending (distribution history).** Whether the copy-and-paste route still applies alongside the npm package. CL-0002 and CL-0008 suggest it does.
+> **To confirm (engineering).** Whether the copy-and-paste route still applies alongside the npm packages. DK-031 bases the library on plain HTML, and DK-047 makes every component match one expected HTML file, which would be the copyable markup.
 
-### ADR-016 — Component library: import structure
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-041 — Component library: import structure
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-016
 
 **Context.** For the non-HTML component library, we need to decide whether components take their content as children or as props.
 
@@ -292,140 +642,97 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Requires manual splitting up of components, something that will have to be maintained.
 
-### CL-0001 — Record architecture decisions
-Status: Accepted · Date: 18 September 2026 · Source: component-library repo, `0001-record-architecture-decisions.md`
+### DK-042 — Record architecture decisions
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0001-record-architecture-decisions.md) · Source ID: CL-0001
 
-**Context.** We need to record the architectural decisions made on this project.
+**Summary.** The component library records its architecture decisions as Architecture Decision Records, in the format described by Michael Nygard.
 
-**Decision.** We will use Architecture Decision Records, as [described by Michael Nygard](http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions).
+### DK-043 — Gallery folder for working in and testing components
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0004-gallery-for-working-in-and-tests.md) · Source ID: CL-0004
 
-### CL-0004 — Gallery folder for working in and testing components
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0004-gallery-for-working-in-and-tests.md`
+**Summary.** The gallery folder is an Astro project, built from the cookie cutter and set up with the i.AI Design Kit, where components are built and immediately checked.
 
-**Context.** Given that the final output of each component will be across 6 packages (the 5 frameworks and a central frontend package) we need a central place where someone can build a component.
+> **Pending (DK-033).** "6 packages (the 5 frameworks…)" depends on the framework list.
 
-We need somewhere we can build and immediately see the changes.
+### DK-044 — Test driven, agent assisted authoring
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0005-test-driven-agent-assisted-authoring.md) · Source ID: CL-0005
 
-**Decision.** The gallery folder is an Astro project built using the cookie cutter and set up with the i.AI Design Kit to mirror how the component library will be used by i.AI.
+**Summary.** Contributors are expected to use AI to build and extend components. A robust test framework gives deterministic confidence that components do what we want. This replaced the generator-script approach.
 
-**Consequences.** We need a good method for how to translate what is built in the gallery to the various package folders.
+**Related.** This records why the generator described in DK-038 was dropped.
 
-We ideally would want this gallery to have more accessible component builder functionality in the future so that more people can help build components.
-
-> **Pending (frameworks).** "6 packages (the 5 frameworks…)" depends on the framework list (DS-010 lists four, CL-0003 lists five).
-
-### CL-0005 — Test driven, agent assisted authoring
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0005-test-driven-agent-assisted-authoring.md`
-
-**Context.** Initial approaches to the component library were based on the idea of having generator scripts where authors could write HTML-like components and the 4 framework versions of those components could be deterministically generated from there. However, this quite quickly resulted in a complex syntax being developed to handle complex or even simple behavioural cases. Given that the complexity of the new components to be added is likely to grow this was considered unsustainable and a likely blocker to people adding to the library.
-
-Quick testing showed that LLMs and agents were good at converting components across different frameworks.
-
-**Decision.** It is understood that contributors will use AI to assist them in building and extending components. We will develop a robust testing framework to provide deterministic reliability that the components are delivering what we want.
-
-**Consequences.** We need to develop a thorough test suite, testing principles and clear contribution guidelines to ensure that components added are good quality and fit for purpose.
-
-**Related.** This records why the generator described in ADR-020 was dropped.
-
-> **Pending (frameworks).** "The 4 framework versions" depends on the framework list.
+> **Pending (DK-033).** "The 4 framework versions" depends on the framework list.
 
 ---
 
 ## Testing
 
-### CL-0006 — Match GOV.UK tests
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0006-match-govuk-tests.md`
+### DK-045 — Match GOV.UK tests
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0006-match-govuk-tests.md) · Source ID: CL-0006
 
-**Context.** CL-0005 states that we need to build a thorough test suite to ensure that AI made components are fit for purpose.
+**Summary.** Tests take the expected output in each GOV.UK component's fixtures.json, map it to our component props, and check every framework matches. This also checks GOV.UK version bumps.
 
-GOV.UK components come with a fixtures.json file which shows expected output according to which classes are on the components.
+**Related.** DK-023.
 
-As we are building on top of GOV.UK we also need to check against updates to the components that come from GOV.UK.
+### DK-046 — i.AI variant tests
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0007-i-ai-variant-tests.md) · Source ID: CL-0007
 
-**Decision.** We have built a set of tests which take the HTML and expected output for each GOV.UK component and maps the props that our components expect to achieve that output.
+**Summary.** A configurable test checks that each i.AI variant prop produces the expected class.
 
-We have helper functions to normalise and use the data held in the `tests/src/matches-govuk-helpers/` folder.
+**Related.** DK-073.
 
-Individual components can render examples in each framework and test that the output matches what is expected from the fixtures.json.
+> **Pending (DK-051).** The example uses a `govuk-` prefix for an i.AI variant, while DK-047 uses `iai-` for new components.
 
-**Consequences.** This is fairly complex functionality to calculate expected outcome etc. However, it was thought that most new contributions to the component library will not be existing GOV.UK components as we have mapped all of them. Therefore it was ok to do as a one off effort in order to have the initial coverage.
+### DK-047 — Match expected HTML tests for new components
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0008-match-expected-html-tests.md) · Source ID: CL-0008
 
-This also serves as a direct check for when versions are bumped in GOV.UK.
+**Summary.** New components are tested against a single expected.html file that every framework must match.
 
-**Related.** ADR-008.
+### DK-048 — Behavioural Playwright tests for new components
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0009-behavioural-playwright-tests.md) · Source ID: CL-0009
 
-### CL-0007 — i.AI variant tests
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0007-i-ai-variant-tests.md`
+**Summary.** Playwright tests assert the behaviour of new components, using a gallery page for each component in each framework.
 
-**Context.** CL-0006 holds the test coverage for the GOV.UK expected output but we have added our own variant classes on GOV.UK and brand new components.
+### DK-049 — Visual regression tests
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0010-visual-regression-tests.md) · Source ID: CL-0010
 
-We need an easy way to test for this as this is expected to be a common thing to be updated in the component library.
+**Summary.** Playwright visual regression tests run on all components in all frameworks, using the gallery test pages.
 
-**Decision.** We have an easy to configure `match i.ai variant classes` test which can be added for each component simply configuring the variant prop and the expected class:
+### DK-050 — Accessibility tests
+Status: ACCEPTED (2 October 2026) · Date: 18 September 2026 · Lives in: [component-library repo](https://github.com/i-dot-ai/component-library/blob/main/docs/architecture/decisions/0011-accessibility-tests.md) · Source ID: CL-0011
 
-```
-export const iaiCheckboxesVariants: IaiVariant[] = [
-    { name: "subtle", props: { subtle: true }, expectClass: "govuk-checkboxes--subtle" },
-];
-```
+**Summary.** Playwright axe accessibility tests run on all frameworks in the 4 main browsers, using the gallery test pages.
 
-**Related.** IDR-010.
+**Wiki note.** Amended by DK-052: the standard is WCAG 2.2 AA, not 2.0. The repo file is also headed "10." although it is decision 11.
 
-> **Pending (class prefix).** The example uses a `govuk-` prefix for an i.AI variant, while CL-0008 uses `iai-` for new components. No decision yet sets the prefix convention.
+---
 
-### CL-0008 — Match expected HTML tests for new components
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0008-match-expected-html-tests.md`
+### DK-051 — Which class prefix do i.AI additions use?
+Status: TO DECIDE · Raised: 2 October 2026 · Lives in: this wiki · Source ID: ADR-034
 
-**Context.** CL-0006 holds the test coverage for the GOV.UK expected output but we have and expect more new components to be added which are not in GOV.UK.
+**Context.** No decision sets the convention. DK-046's i.AI variant uses `govuk-checkboxes--subtle`; DK-047's new component uses `iai-toggle__*`. A `govuk-` prefix on i.AI additions risks clashing with future GOV.UK classes and makes the i.AI layer harder to strip on handover (DK-020, DK-021).
 
-We need these tests to be easy and intuitive to author as we want a wide range of contributors to the components library and we expect new components to be the majority of the necessary additions.
+**Options.** `iai-` for everything i.AI adds, including variants on GOV.UK components · `govuk-…--` for variants on GOV.UK components and `iai-` for new components, as a deliberate convention.
 
-**Decision.** We have made a `Matches i.AI expected HTML` model with helpers so that authors can write a single expected.html file like the following:
+**Decision.** Not yet made. Suggested owner: the engineers maintaining the component library.
 
-```
-<div class="iai-toggle__item">
-    <input class="iai-toggle__input" type="checkbox" role="switch" id="t" />
-    <label class="govuk-label iai-toggle__label" for="t">Enable</label>
-</div>
-```
+**Related.** DK-020, DK-046, DK-047, DK-071, DK-073.
 
-And assert that the frameworks all match this output. Alongside the variant tests in CL-0007 this should cover basic behaviour.
+### DK-052 — Components meet WCAG 2.2 AA
+Status: ACCEPTED · Date: 2 October 2026 · Amends DK-050 · Lives in: this wiki · Source ID: ADR-035
 
-### CL-0009 — Behavioural Playwright tests for new components
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0009-behavioural-playwright-tests.md`
+**Context.** DK-050 and the component library's CONTRIBUTING.md state WCAG 2.0. DK-068 cites WCAG 2.2 AA, which is understood to be the current requirement for UK public sector websites.
 
-**Context.** CL-0008 covers the expected output tests of our new components, however we still need tests to assert the expected behaviour of these components.
+**Decision.** Components in the kit meet WCAG 2.2 AA. Accessibility tests (DK-050) and the contribution guide test and state against that level.
 
-It is assumed that GOV.UK components have been properly tested so matching output alone should be enough, we do not need to test those components twice.
-
-**Decision.** We will write Playwright tests asserting the expected behaviour of the components.
-
-Each component will have a page per framework which renders the component in the gallery. Playwright can run the web server for the gallery and test there.
-
-### CL-0010 — Visual regression tests
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0010-visual-regression-tests.md`
-
-**Context.** We have covered behaviour, HTML output tests but there's still a chance that CSS won't match or we get visual regressions in our components.
-
-**Decision.** We will use the same test pages made for CL-0009 in the gallery and run Playwright visual regression tests on all components in all frameworks.
-
-### CL-0011 — Accessibility tests
-Status: Proposed · Date: 18 September 2026 · Source: component-library repo, `0011-accessibility-tests.md`
-
-**Context.** We have a legal requirement for our products to be WCAG 2.0 compliant.
-
-Raising accessibility standards across our products in i.AI is a major reason for the component library in the first place.
-
-**Decision.** We will use the same test pages made for CL-0009 in the gallery and run Playwright axe accessibility tests on all frameworks and in all 4 main browsers.
-
-> **Pending (accessibility standard).** The context says WCAG 2.0. IDR-003 cites WCAG 2.2 AA, which is understood to be the current requirement for public sector websites; to be confirmed. The source file is also headed "10." although it is decision 11.
+**Consequences.** DK-050 and CONTRIBUTING.md need updating. Axe tests should be configured for WCAG 2.2 AA rules; automated tests cover only part of WCAG, so the accessibility reviewer (DK-076) still checks the rest.
 
 ---
 
 ## Agents, routes and naming
 
-### ADR-017 — Agents read GitHub directly; no MCP for now
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-053 — Agents read GitHub directly; no MCP for now
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: ADR-017
 
 **Context.** Agents need a way to reach the design kit content.
 
@@ -437,8 +744,10 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Skills need to be developed and link with other efforts for centralised skills across i.AI.
 
-### ADR-023 — The kit is called the i.AI Design Kit
-Status: ACCEPTED · Date: 4 September 2026 · Source: decision record draft
+**Amendment 2 October 2026.** The option to research an MCP for Figma is closed: the kit does not support Figma (DK-005).
+
+### DK-054 — The kit is called the i.AI Design Kit
+Status: ACCEPTED · Date: 4 September 2026 · Source: decision record draft · Source ID: ADR-023
 
 **Context.** "Design system" carries preconceptions, for example that it restricts which colours people can use. The kit may do more or less than a design system.
 
@@ -450,8 +759,8 @@ Status: ACCEPTED · Date: 4 September 2026 · Source: decision record draft
 
 **Consequences.** The name can sound like a kit only for designers, so content must make clear it is for engineers too. The feedback channel is #iai-design-kit.
 
-### ADR-024 — Multiple routes into the kit, never AI-only
-Status: ACCEPTED · Date: 23 and 24 September 2026 · Source: decision record draft
+### DK-055 — Multiple routes into the kit, never AI-only
+Status: ACCEPTED · Date: 23 and 24 September 2026 · Source: decision record draft · Source ID: ADR-024
 
 **Context.** Teams want a starting point generated for them rather than assembling components by hand, but some people will not want to work through AI.
 
@@ -461,12 +770,12 @@ Status: ACCEPTED · Date: 23 and 24 September 2026 · Source: decision record dr
 
 **Rationale.** Teams said they want AI to get them to a starting point, then to adjust it themselves. Offering only the AI route would exclude people who work differently.
 
-**Consequences.** The skill needs to branch by brand, which the current skill does not yet do. Skills must be maintained alongside the site (ADR-017).
+**Consequences.** The skill needs to branch by brand, which the current skill does not yet do. Skills must be maintained alongside the site (DK-053).
 
-> **Pending (i.AI product brand; workflows wording).** Which brands the skill branches between depends on the brand decision. DS-012 refers to a "Claude skill", which differs from "not specific to Claude" here.
+**Wiki note.** The site's *Design a prototype* page says the skill "has been tested with Claude, but should work with other AI agents", which matches this decision. DK-057's "Claude skill" needs rewording in the repo.
 
-### IDR-001 — Design-to-build follows a six-step workflow
-Status: PROPOSED · Date: August 2026 · Source: decision record draft
+### DK-056 — Design-to-build follows a six-step workflow
+Status: ACCEPTED (2 October 2026) · Date: August 2026 · Source: decision record draft · Source ID: IDR-001
 
 **Context.** User research showed structurally different workflows with little common vocabulary, making comparison impossible.
 
@@ -474,12 +783,55 @@ Status: PROPOSED · Date: August 2026 · Source: decision record draft
 
 **Options considered.** Describe each workflow in its own terms · Impose a shared spine · Map to an existing framework.
 
-**Rationale.** A shared spine makes workflows comparable and locates where each one breaks. Three distinct workflows emerged under it — design skill in the loop, frontend skill only, no interface skill in the loop (see IDR-015, held back for resolution).
+**Rationale.** A shared spine makes workflows comparable and locates where each one breaks. Three distinct workflows emerged under it — design skill in the loop, frontend skill only, no interface skill in the loop.
 
 **Consequences.** Step 2, Look, is the highest-leverage point across every workflow. It determines whether a component gets rebuilt unnecessarily, and it currently has no defined tooling in any workflow. Any intervention that does not address Look is unlikely to move the rebuild metric.
 
-### IDR-016 — Content principles for the kit
-Status: ACCEPTED · Date: 23 September 2026 · Source: decision record draft
+**History.** The three research workflows were recorded as supported in DK-059 (August 2026), then merged with the three routes in DK-058. Both are superseded by DK-057, which records the routes only. The research workflows remain here as the evidence base: a design skill in the loop, a frontend skill only, and no interface skill in the loop, found across nine sprint boards. The AI-led workflow has the least established tooling and the weakest habit of recording deviations, so it carries the highest risk of components being rebuilt.
+
+### DK-057 — We will target the three routes used in i.AI
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/target-three-workflows/index.mdx) · Source ID: DS-012
+
+**Summary.** To be used, the kit has to fit the ways people actually work in i.AI. It targets three routes:
+1. a designer prototyping in code, using an agent skill that reads the design kit
+2. an engineer starting a new product from the cookie cutter, using an agent setup that points to the design kit
+3. engineers adding components to an existing product
+
+Figma and the GOV.UK Prototype Kit are not supported (DK-005).
+
+**Wiki note.** The repo file calls these "workflows", words route 3 as "an engineer working alone on an existing project", names a "Claude skill" and "Claude setup", and says Figma is not a focus "for now". On 2 October 2026 it was agreed to call them routes, use the route 3 wording above, describe the skill as working with any agent (DK-055), and follow DK-005 on Figma. The repo file needs updating. The site's get-started pages match the three routes: *Design a prototype*, *Build a product interface* and *Update a product interface*.
+
+**Related.** DK-004, DK-005, DK-055, DK-056.
+
+**History.** First drafted on 15 September 2026 with "people were not using Figma or the GOV.UK Prototype Kit to prototype… We are not supporting Figma or the GOV.UK Prototype Kit"; softened the same day to "what we have chosen not to focus on for now". Supersedes DK-059 and DK-058.
+
+### DK-058 — Design-to-build workflows and the three routes the kit serves
+Status: SUPERSEDED by DK-057 · Date: 4 September 2026, merged October 2026 · Lives in: this wiki · Source ID: IDR-015
+
+**Decision.** i.AI formally supports all three design-to-build workflows found in research: a design skill in the loop, a frontend skill only, and no interface skill in the loop. None is deprecated and none is the default. The kit serves them through three routes:
+1. designers prototyping in code
+2. engineers starting a new product, using the cookie-cutter and a Claude.md file
+3. engineers adding components to an existing product
+
+**Rationale.** The workflows describe how people work; the routes describe where the kit meets them. Designers have largely moved component and feature work from Figma to AI-assisted prototyping in code. Figma is not retired, and is still used for visual exploration.
+
+**Why it was superseded.** On 2 October 2026 it was agreed to record the routes only (DK-057). The research workflows are kept as the evidence base in DK-056's history. Its route 3 wording was kept in DK-057.
+
+### DK-059 — All three design-to-build workflows are formally supported
+Status: SUPERSEDED by DK-057 · Date: August 2026 · Lives in: this wiki · Source ID: IDR-004
+
+**Decision.** i.AI formally supports all three workflows identified in research, including the experimental AI-led workflow. None is deprecated, and none is designated the default.
+
+**Why a decision was needed.** Research found three structurally different workflows in active use across nine sprint boards. Supporting one and tolerating the others would either force teams off working practices or leave the AI-led route undocumented while still being used.
+
+**Options considered.** Designate one supported workflow · Support two and treat the AI-led route as unofficial · Support all three.
+
+**Consequences.** Guidance, tooling and the Look step must work across all three routes, not just the one closest to conventional design-to-build. The AI-led workflow is the one with the least established tooling and the weakest deviation-capture habit, so it carries the highest risk of components being rebuilt unsupported — which is the metric this work exists to move.
+
+**Why it was superseded.** First merged into DK-058 with the routes, then replaced by DK-057, which records the routes only.
+
+### DK-060 — Content principles for the kit
+Status: ACCEPTED · Date: 23 September 2026 · Source: decision record draft · Source ID: IDR-016
 
 **Context.** The kit site is being written now, and its content is the largest time cost in the work.
 
@@ -489,14 +841,53 @@ Status: ACCEPTED · Date: 23 September 2026 · Source: decision record draft
 
 **Rationale.** Single-line labels are easier to scan. Icons are often strong for the first item in a list and weak for the rest. The more guidance the kit writes, the more of it can become wrong; linking to GOV.UK makes GOV.UK responsible for keeping it current.
 
-**Consequences.** Agents following the kit need to follow links out to GOV.UK sources, which ADR-014 did not anticipate. Skills (ADR-017) must be tested against linked content as well as kit content.
+**Consequences.** Agents following the kit need to follow links out to GOV.UK sources, which DK-082 did not anticipate. Skills (DK-053) must be tested against linked content as well as kit content.
 
 ---
 
 ## Layout and navigation
 
-### IDR-009 — Horizontal layout option
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-061 — Information density is solved per product through layout patterns
+Status: ACCEPTED · Date: 2 October 2026 · Supersedes DK-062 · Lives in: this wiki · Source ID: ADR-028
+
+**Context.** DK-062 tightened spacing for every brand. That changes an existing GOV.UK style that is not part of a brand, which DK-003 does not allow (DK-010). DK-062 itself asked whether it was a design decision already covered by DK-064.
+
+**Decision.** Stock GOV.UK spacing stays the default. Where a product's density causes a real problem, it is solved as an answer to that pain point (DK-019), using the layout and navigation patterns in DK-064 and DK-066.
+
+**Options considered.** Keep DK-062 as a conscious exception to DK-003 · Make denser spacing an opt-in token (DK-024) · Fold density into layout patterns.
+
+**Rationale.** Keeps DK-003 without exceptions. The evidence for density came from specific products (Minute, Consult, Education), so it is better answered where it arises.
+
+**Consequences.** GOV.UK-branded products are visually identical to stock GOV.UK again. Vertical spacing in complex tables, with Consult as the test case, still needs a pattern (DK-066).
+
+### DK-062 — Tighter spacing and higher information density
+Status: SUPERSEDED by DK-061 · Date: August 2026 · Lives in: this wiki · Source ID: ADR-003
+
+**Decision.** All brands tighten spacing and raise information density relative to stock GOV.UK Frontend.
+
+**Why a decision was needed.** GOV.UK Frontend is optimised for long-form, document-centric, linear services. i.AI builds more app and dashboard interfaces.
+
+**Options considered.** Stock spacing · Tighter spacing for GOV.UK-branded products only · Density as a per-product theme option.
+
+**Rationale.** The Minute learnings are the evidence: the main focus of the page could sit below the fold when a page had the header, phase banner, title, breadcrumb and toolbar all above the content. Pages with many actions are difficult. Managing layout density led to a cleaner UX in the case of Minute. Similar pain points and solutions were raised in Consult and Education previously, showing it is a repeated pain point that has been designed for.
+
+**Consequences.** GOV.UK-branded products are no longer visually identical to stock GOV.UK. DK-064 — side navigation adaptation needed for space-saving app navigation. The evidence base is thin. Density is most consequential for app-type and dashboard-type interfaces, and page templates for both are deferred out of this sprint. The change is being made where it is least tested. Vertical spacing in complex tables, rather than width, is the main problem in Consult (7 September).
+
+**Open (at the time).** Is this a design decision rather than architecture, and already covered by DK-064?
+
+**Why it was superseded.** Changing spacing for every brand conflicts with DK-003. Density is now solved per product through patterns (DK-061).
+
+### DK-063 — One thing per page in app-style products
+Status: TO DECIDE · Raised: 24 August 2026, reopened 2 October 2026 · Lives in: this wiki · Source ID: ADR-030
+
+**Context.** The GOV.UK pattern of one thing per page simplifies a flow for a first-time user, but loses the context of where you have come from and what you need to do. Editing or deleting an item becomes confusing if you have to leave the page the item is on. In Extract, an extraction can contain up to 100 TPOs, and reviewing each on its own page in a linear edit-and-review flow was unworkable. In Education, users needed a lot of context (lesson plans, conversation history, marking criteria) to answer questions. This was one of three pain points in the deleted repo record "Adapt the GOV.UK Design System" (24 August 2026). The other two are covered by DK-064, DK-066, DK-073 and DK-074.
+
+**Decision.** Not yet made.
+
+**Related.** DK-019, DK-064, DK-018.
+
+### DK-064 — Horizontal layout option
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-009
 
 **Context.** Problem of linear navigation came up in Minute, Consult and Education (and in the map in Extract too).
 
@@ -514,10 +905,10 @@ Further rationale detail:
 
 **Consequences.** The thinking behind the linear flow is to keep applications as simple to use as possible; this must be maintained. It should also be made clear that a linear flow might be the best option for an application and to only switch to a horizontal format where needed. The simplification principle should be made clear in our principles.
 
-**Related.** DS-007, IDR-013.
+**Related.** DK-019, DK-066.
 
-### IDR-012 — External public page and internal app structure
-Status: ACCEPTED · Date: August 2026, scope confirmed October 2026 · Source: decision record draft
+### DK-065 — External public page and internal app structure
+Status: ACCEPTED · Date: August 2026, scope confirmed October 2026 · Source: decision record draft · Source ID: IDR-012
 
 **Context.** People without access to a product need somewhere to find out about it.
 
@@ -529,31 +920,27 @@ There should then be the app itself on the internal app. This will have more of 
 
 **Consequences.** Clear guidance needed on the design kit, particularly the technical set up of this.
 
-**Update October 2026.** This applies to products of every brand, including i.AI-branded products. This is a conscious exception to ADR-018.
+**Update October 2026.** This applies to products of every brand, including i.AI-branded products. This is a conscious exception to DK-008.
 
-> **Pending (i.AI product brand).** The October update depends on whether an i.AI product brand exists (ADR-018 is held back).
-
-### IDR-013 — Navigation below the header is tailored to each product
-Status: ACCEPTED · Date: 7 September 2026 · Source: decision record draft
+### DK-066 — Navigation below the header is tailored to each product
+Status: ACCEPTED · Date: 7 September 2026 · Source: decision record draft · Source ID: IDR-013
 
 **Context.** The standard GOV.UK header, navigation and footer take a lot of vertical space in data-heavy, app-style products. Product teams want to keep the header for legitimacy, but are flexible about navigation.
 
-**Decision.** The header carries the brand and follows ADR-018. Navigation below the header, such as a sidebar or a customised top bar, is tailored to what each product needs.
+**Decision.** The header carries the brand and follows DK-008. Navigation below the header, such as a sidebar or a customised top bar, is tailored to what each product needs.
 
 **Options considered.** Standard service navigation only · Navigation tailored per product.
 
-**Rationale.** The header is what carries the brand. Navigation is a usability question for each product. This builds on IDR-009.
+**Rationale.** The header is what carries the brand. Navigation is a usability question for each product. This builds on DK-064.
 
-**Consequences.** Navigation and layout are patterns built from stock components, so they are outside the scope of ADR-001. Wider templates are acceptable where there is a good reason, such as complex tables or maps. Vertical spacing in complex tables still needs work, using Consult as a test case (see ADR-003).
-
-> **Pending (i.AI product brand).** "Follows ADR-018" will point to whichever brand decision is agreed.
+**Consequences.** Navigation and layout are patterns built from stock components, so they are outside the scope of DK-020. Wider templates are acceptable where there is a good reason, such as complex tables or maps. Vertical spacing in complex tables still needs work, using Consult as a test case (see DK-062).
 
 ---
 
 ## Components
 
-### IDR-002 — Toggle omits disabled states
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-067 — Toggle omits disabled states
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-002
 
 **Context.** Disabled is a default expectation for a control component, so omitting it needs justification.
 
@@ -565,8 +952,8 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Teams needing to show an unavailable option must either omit the toggle entirely or render static text plus explanation. This is more work at the point of use and will be asked about. The guidance needs to travel with the component.
 
-### IDR-003 — Toggle built on an accessible pattern with a precedent
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-068 — Toggle built on an accessible pattern with a precedent
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-003
 
 **Context.** GOV.UK Frontend has no toggle. Building one from scratch means re-solving accessibility problems others have solved.
 
@@ -578,8 +965,8 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Attribution is owed. Any accessibility claim inherits from the source and should be re-tested rather than assumed.
 
-### IDR-005 — Card prominence and interactivity are independent axes
-Status: PROPOSED · Date: August 2026 · Source: decision record draft
+### DK-069 — Card prominence and interactivity are independent axes
+Status: ACCEPTED (2 October 2026) · Date: August 2026 · Source: decision record draft · Source ID: IDR-005
 
 **Context.** Prior-art cards conflate the two — a card that looks prominent is usually also the one that is clickable. Teams need a high-prominence static card and a low-prominence clickable card, and a conflated model cannot express either.
 
@@ -589,10 +976,10 @@ Status: PROPOSED · Date: August 2026 · Source: decision record draft
 
 **Rationale.** Two switches produce the full matrix from a small number of modifiers, and keep the component from growing a new named variant every time a product needs a combination that was not anticipated. Presets would have re-created the variant proliferation this work exists to remove.
 
-**Consequences.** Every visual property has to be assigned to one axis or the other, and a property that tries to carry both breaks the model. The border is an example — see IDR-007. The combination matrix must be tested in full, not just the two obvious diagonal cases.
+**Consequences.** Every visual property has to be assigned to one axis or the other, and a property that tries to carry both breaks the model. The border is an example — see DK-071. The combination matrix must be tested in full, not just the two obvious diagonal cases.
 
-### IDR-006 — Clickable cards fill on hover
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-070 — Clickable cards fill on hover
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-006
 
 **Context.** The whole card is the hit area, so the hover affordance has to cover the whole card. A hover state applied only to the heading link would misrepresent what is clickable.
 
@@ -604,8 +991,8 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Consequences.** Reversed text has to clear contrast at both states, and so does the focus indicator sitting on a filled surface — focus-over-filled-card is untested. Touch and active states are undefined: hover does not exist on touch, so the affordance currently has no equivalent there. Any icon in the card has to reverse with the text.
 
-### IDR-007 — Card link treatment
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-071 — Card link treatment
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-007
 
 **Context.** Two separate problems. The underline had been removed on the assumption that the card border carried the affordance. And GOV.UK's default visited colour fires on cards that are navigation into an application, not links to content.
 
@@ -613,14 +1000,14 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Options considered.** Underline: remove on clickable cards, relying on the border · restore. Visited: inherit GOV.UK default · suppress via existing modifier · suppress via new card CSS.
 
-**Rationale.** Removing the underline made the border do two jobs — signal prominence and signal interactivity — which breaks the two-axis model (IDR-005). Restoring the underline frees the border to carry prominence alone. Suppressing visited state via the existing GOV.UK modifier keeps the decision visible in the markup rather than buried in card CSS, and it is a stock class, so it survives subtraction.
+**Rationale.** Removing the underline made the border do two jobs — signal prominence and signal interactivity — which breaks the two-axis model (DK-069). Restoring the underline frees the border to carry prominence alone. Suppressing visited state via the existing GOV.UK modifier keeps the decision visible in the markup rather than buried in card CSS, and it is a stock class, so it survives subtraction.
 
 **Consequences.** Visited state is genuinely lost, not restyled. A user cannot tell which cards they have already been to. That is acceptable where cards are navigation and wrong where they are links to content, and the component gives no signal about which case a team is in. The guidance has to travel with the component. Note: Layer 2 uses a dotted underline as its visited-link substitute; whether that applies here is undecided.
 
 > **To check.** Whether "Layer 2" still means anything now that the old brand categories have gone.
 
-### IDR-008 — Card icons are introduced in markup
-Status: ACCEPTED · Date: August 2026 · Source: decision record draft
+### DK-072 — Card icons are introduced in markup
+Status: ACCEPTED · Date: August 2026 · Source: decision record draft · Source ID: IDR-008
 
 **Context.** GOV.UK Frontend has no icon system, so an icon in a New component has no established route in.
 
@@ -630,10 +1017,10 @@ Status: ACCEPTED · Date: August 2026 · Source: decision record draft
 
 **Rationale.** Inline SVG inherits currentColor, so it reverses with the text on ink fill without a second rule. It also keeps the icon out of the card's CSS, so the card does not become the thing that defines an icon system by accident.
 
-**Consequences.** Each consuming team supplies its own SVG, so icons will be inconsistent across the eight repos until a kit icon set exists. Accessible naming — or correct hiding — sits with the consuming team and is not enforced by the component. See also IDR-016: icons are not used until they are genuinely needed.
+**Consequences.** Each consuming team supplies its own SVG, so icons will be inconsistent across the eight repos until a kit icon set exists. Accessible naming — or correct hiding — sits with the consuming team and is not enforced by the component. See also DK-060: icons are not used until they are genuinely needed.
 
-### IDR-010 — Adapted components: subtle variants
-Status: ACCEPTED · Date: August 2026, condition added October 2026 · Source: decision record draft
+### DK-073 — Adapted components: subtle variants
+Status: ACCEPTED · Date: August 2026, condition added October 2026 · Source: decision record draft · Source ID: IDR-010
 
 **Context.** Pain point of "loud" components often a secondary action, found across our products.
 
@@ -645,27 +1032,25 @@ Our products often have a different use case. They are often apps to be used mul
 
 **Consequences.** Clear guidance is needed on the site to differentiate when the subtle version should be used as opposed to the normal versions.
 
-**Update October 2026.** Subtle variants must be built from existing GOV.UK styles (ADR-025).
+**Update October 2026.** Subtle variants must be built from existing GOV.UK styles (DK-014).
 
-**Related.** CL-0007 tests the subtle variant classes.
+**Related.** DK-046 tests the subtle variant classes.
 
-> **Pending (adapt or extend).** The October condition cites ADR-025, which is held back with the adapt-or-extend question.
+### DK-074 — Tertiary button built from existing styles
+Status: ACCEPTED (2 October 2026) · Date: 7 September 2026 · Supersedes DK-075 · Source: decision record draft · Source ID: IDR-014
 
-### IDR-014 — Tertiary button built from existing styles
-Status: PROPOSED · Date: 7 September 2026 · Supersedes IDR-011 · Source: decision record draft
-
-**Context.** GOV.UK buttons are a repeated pain point in app-style interfaces. IDR-011 proposed rounding the corners and changing the background of two variants, which introduces new styles and changes the baseline.
+**Context.** GOV.UK buttons are a repeated pain point in app-style interfaces. DK-075 proposed rounding the corners and changing the background of two variants, which introduces new styles and changes the baseline.
 
 **Decision.** Where a quieter action is needed, add a smaller, subtler tertiary button built from existing GOV.UK styles, rather than restyling the primary and secondary buttons.
 
-**Options considered.** Restyle the existing variants (IDR-011) · Record IDR-011 as a deviation · Add a tertiary variant from existing styles.
+**Options considered.** Restyle the existing variants (DK-075) · Record DK-075 as a deviation · Add a tertiary variant from existing styles.
 
-**Rationale.** Adding a variant follows ADR-025: it extends rather than changes, and keeps the government feel. A tertiary button can sit inside control bars and editors where a full button is too loud.
+**Rationale.** Adding a variant follows DK-014: it extends rather than changes, and keeps the government feel. A tertiary button can sit inside control bars and editors where a full button is too loud.
 
-**Consequences.** A tertiary button sits close to tags and chips visually, so the "tag looks like a button" problem noted in IDR-011 still needs solving. Contrast must be checked; the prototype has not been accessibility tested.
+**Consequences.** A tertiary button sits close to tags and chips visually, so the "tag looks like a button" problem noted in DK-075 still needs solving. Contrast must be checked; the prototype has not been accessibility tested.
 
-### IDR-011 — Adapted components: buttons
-Status: SUPERSEDED by IDR-014 · Date: August 2026 · Source: decision record draft, and the design-system repo record "Buttons" (24 August 2026, deleted 9 September 2026)
+### DK-075 — Adapted components: buttons
+Status: SUPERSEDED by DK-074 · Date: August 2026 · Source: decision record draft, and the design-system repo record "Buttons" (24 August 2026, deleted 9 September 2026) · Source ID: IDR-011
 
 **Context.** Pain point of GDS buttons a repeated problem which should be designed for once.
 
@@ -680,29 +1065,295 @@ Status: SUPERSEDED by IDR-014 · Date: August 2026 · Source: decision record dr
 
 ---
 
-## Change history (settled decisions)
+## Contribution and maintenance
 
-| Topic | What changed | When | Now recorded in |
-|---|---|---|---|
-| Buttons | Rounded corners, blue primary, light blue secondary (repo record "Buttons" and IDR-011) → repo record deleted → tertiary button built from existing styles | 24 Aug → 7 Sept (IDR-014) → 9 Sept (repo record deleted) | IDR-014 |
-| Deviation example | "Should not start with a side navigation" → "should not start with a two panel layout" | 15 Sept → 18 Sept | DS-007 |
-| Component authoring | Generator scripts producing framework versions from HTML-like source → AI-assisted authoring backed by tests | Before 18 Sept → 18 Sept | CL-0005 |
-| GOV.UK reference | "GOV.UK Design System" → "GOV.UK Frontend" in DS-004 and DS-006 | 15 Sept | DS-004, DS-006 |
+DK-007 is the principle. DK-076 is the detail, and the site's guidance pages carry it day to day.
+
+### DK-076 — Federated, high-trust contribution model
+Status: ACCEPTED · Date: 7 September 2026, updated 2 October 2026 · Lives in: this wiki · Detail behind DK-007 · Source ID: ADR-021
+
+**Context.** There is no dedicated design system team. People and skills move between products often, and the portfolio ranges from discovery to live and from internal to public-facing.
+
+**Decision.** Anyone can contribute to the kit.
+1. Check the kit and use what exists.
+2. If something is genuinely new and viable (for example, needed by two or more teams), raise a pull request.
+3. If you are unsure, build it locally and share it in #iai-design-kit.
+4. Before raising a pull request, post a short, informal heads-up in #iai-design-kit. This is a sense check, not a sign-off.
+
+Pull requests are reviewed asynchronously from three perspectives, and all three must approve before merge: maintainability (code quality, releases, GOV.UK Frontend updates), accessibility, and design. One person can cover more than one perspective. Maintainers scan the channel for duplicate work and candidates for promotion. Disputes are escalated to the Head of Profession.
+
+**Options considered.** A fortnightly synchronous group that triages and decides (the Foundation vision paper) · A federated, asynchronous pull request model.
+
+**Rationale.** It trades process certainty for delivery speed, and gatekeeping for agency. Any shared standard is a large improvement on the current position. Pull requests keep code, design and accessibility comments in one place and follow how engineers already work. The model can be tightened if quality problems actually appear, rather than adding gates for risks not yet seen.
+
+**Consequences.** Errors are harder to undo in a shared kit than in one product, so the contribution guide and accessibility standards need to be clear. Designers and others less familiar with Git are supported through pairing and training. Some contributors will contribute far more than others. If debt builds up, a periodic clean-up can be scheduled. This replaces the ongoing model in the Foundation vision paper.
+
+**Update 2 October 2026 (from the site guidance of 29 September).**
+- **Core team.** A small number of named people who maintain the kit part-time alongside their product work. They merge, release and announce contributions, and can take over rework a contributor cannot do. This is not a dedicated team, so DK-007 holds.
+- Contributors keep using their own version while a contribution is reviewed, and swap to the kit version once it is published.
+- Pull requests go to the component-library repo, using a template that asks for what a kit page needs.
+- Components that are not accepted are recorded, with the reason, because they show where the kit falls short.
+- Every 2 weeks, product repos are checked for locally built components worth adding.
+- Every quarter, a named design person and a named frontend person spend time on kit debt: components below standard, missing or out-of-date guidance, GOV.UK Frontend changes, promoting experimental components to standard (DK-025), and deprecations.
+
+**Open.** Who is in the core team. Named reviewers for each perspective. The review deadline (the site guidance still says "[X working days]"). Who writes the decision record entry for an accepted contribution. Graduation criteria for local components. The component status question is answered by DK-025 (standard or experimental).
+
+### DK-077 — We will design a maintenance model that does not require a dedicated team
+Status: ACCEPTED (2 October 2026) · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/maintenance-model-without-dedicated-team/index.mdx) · Source ID: DS-013
+
+**Summary.** The kit is maintained without a dedicated team, through a Slack channel for advice and contribution, a pull request system, and contribution guides that help people get as far as they can without help.
+
+**Wiki note.** Consistent with DK-007 and DK-076.
+
+**History.** First drafted on 15 September 2026 as "a regular open session to review proposals and changes, a set process for adding components, and a visible status for each component". Changed on 16 September 2026 to the Slack channel and pull request model, although DK-076 records the change as agreed on 7 September.
 
 ---
 
-## Held back for resolution
+## The decision record itself
 
-These decisions disagree between sources, so they are not on this page yet. Each will be added, with its history, once resolved.
+### DK-078 — Current decisions are accepted as of 2 October 2026
+Status: ACCEPTED · Date: 2 October 2026 · Lives in: this wiki · Source ID: ADR-036
 
-| Question | Decisions held back |
-|---|---|
-| Is there an i.AI product brand, and which brand do experiments use? | DS-001, DS-002, ADR-018, ADR-019. ADR-009 was removed in the draft and its principle moved into ADR-018. |
-| What counts as brand (is the product name included)? | DS-003 |
-| Does the package bundle GOV.UK Frontend with the i.AI extensions, or hold only the extensions? | DS-009, ADR-012, CL-0002 |
-| Which frameworks are supported (is Astro included)? | DS-010, CL-0003, ADR-015 (superseded) |
-| How the move from generator to npm package is recorded | ADR-020, ADR-011 (superseded) |
-| Where the decision record lives (site, wiki or repo) | DS-011, ADR-014, ADR-022 |
-| Does the kit adapt GOV.UK, or only add to it? | DS-005, ADR-003, ADR-025, and the deleted repo record "Adapt the GOV.UK Design System" (24 August 2026) |
-| How the maintenance and contribution model is recorded | DS-013, ADR-021 |
-| What "workflows" and "routes" mean, and whether the AI route is Claude-specific | DS-012, IDR-015, IDR-004 (superseded) |
+**Context.** The repo decisions were marked "proposal" until signed off, the draft used ACCEPTED and PROPOSED, and the site shows no status. No sign-off process was defined.
+
+**Decision.** Every decision in this record that is not superseded, still to decide or still to confirm is accepted as of 2 October 2026. From now on each entry carries one of: ACCEPTED, SUPERSEDED, TO DECIDE, TO CONFIRM.
+
+**Consequences.** The status fields in the repo files need changing from "proposal" or "Proposed" to accepted. How future decisions move from proposal to accepted is not yet defined.
+
+### DK-079 — One numbering scheme for all decisions
+Status: ACCEPTED · Date: 2 October 2026 · Lives in: this wiki · Source ID: ADR-037
+
+**Context.** Decisions carried five ID schemes: the site's seven (no numbers, SITE- in this wiki), the design-system repo (DS-), the component-library repo (CL-), and the draft's ADR- and IDR-.
+
+**Decision.** Every decision in this wiki has one DK- number, assigned in page order on 2 October 2026. New decisions take the next free number. The [Number map](#number-map) links each DK- number to the IDs used in the sources. Repo files keep their own numbers.
+
+**Consequences.** Anyone following a repo number or an old draft number uses the map to find the entry. Links between repo files still use repo numbers.
+
+### DK-080 — The site carries product-team decisions; the wiki indexes all decisions
+Status: ACCEPTED · Date: 2 October 2026 · Supersedes DK-083 · Partly supersedes DK-081 · Amends DK-082 · Lives in: this wiki · Source ID: ADR-026
+
+**Context.** Decisions were being recorded in three places: the design-system repo (published as site content), the component-library repo's ADRs, and a separate decision record draft. Where the record should live had changed four times (see History). Copying decisions between these places would create copies that drift apart (DK-027).
+
+**Decision.**
+- The design kit site publishes the seven main decisions that apply to i.AI product teams building products (DK-001 to DK-007), on the Principles section at `/principles/decision-record`.
+- The repo wiki holds all decisions about the work on the kit, and acts as the index. Decisions that already live in one of the two repos are listed with a summary and a link, not copied. Decisions not recorded in either repo are written in full in the wiki.
+- Both repos keep and maintain their own decision files for now. Design-system decisions that are not among the seven stay in the repo but are not shown on the site. Component-library ADRs stay in that repo (DK-042).
+
+**Options considered.** All guidance and reasoning on the site (DK-081, DK-082) · Full record in the repo wiki (DK-083) · A subpage of Principles on the site · Split between the site and the component-library repo, with no wiki · Product-team decisions on the site, with the wiki as an index over both repos.
+
+**Rationale.** Product teams need the decisions that affect how they build, not the reasoning behind every part of the kit. Linking rather than copying keeps one copy of each decision, so the wiki and the repos cannot contradict each other.
+
+**Consequences.**
+- When a repo decision changes, its wiki summary and status need updating too.
+- The design-system decisions DK-012 to DK-077 are already hidden: they are a content collection with no page route. One link still points to them: the button page's `decisionRecord` field links to `/decisions-record/buttons`, a record deleted on 9 September 2026.
+- Several DS decisions are now summarised by one of the seven (for example DK-077 by DK-007). Where the two disagree, the difference is flagged on the SITE- entry.
+- DK-081 in the design-system repo needs editing to reflect this decision.
+- DK-082's "no separate copy of decisions" now means one copy per decision, spread across the site, the repos and the wiki.
+- Agents reading the site (DK-053) see only the seven site decisions. They need pointing to the wiki and repos for the rest.
+
+**Open.** Whether "for now" for the repos has a review point.
+
+**History.** Site navigation (August 2026) → full record in the repo wiki (DK-083, 23 September) → a subpage of Principles on the site (24 September) → seven decisions published as a subpage of Principles in the repo (29 September) → repo wiki (confirmed October) → seven product-team decisions on the site, with the wiki as an index (2 October).
+
+### DK-081 — We will publish all guidance and rationale on the design kit website
+Status: ACCEPTED (2 October 2026), partly superseded by DK-080 · Date: 4 September 2026 · Lives in: [design-system repo](https://github.com/i-dot-ai/i-ai-design-system/blob/main/frontend/src/content/decisions/publish-guidance-on-design-kit-website/index.mdx) · Source ID: DS-011
+
+**Summary.** We will publish all our guidance and the reasoning behind it on the design kit website, as one source of truth for people and agents.
+
+**Wiki note.** Guidance still goes on the site. Under DK-080 only the seven product-team decisions are published there, and the wiki indexes the rest. The repo file needs updating to match.
+
+### DK-082 — The kit is written once for both human and agent readers
+Status: ACCEPTED · Date: August 2026 · Amended by DK-080 · Lives in: this wiki · Source ID: ADR-014
+
+**Context.** Design skill, frontend skill and coding agents are all in the loop on the same builds. Agents already consume component code and guidance at Look and Make (DK-056), and they consume whatever is easiest to reach. The default outcome is two bodies of documentation — prose for people, a machine-readable file for agents. Two bodies diverge, and the one agents read is the one nobody proofreads.
+
+**Decision.** The kit is authored once, readable by both people and AI agents. There is no separate agent-facing copy of components, tokens, guidance or decisions. The kit site is the single source of truth for both. The site content is written in pure markup. Agent skills are primarily about how to read information on the site.
+
+**Options considered.** Human-first documentation, agents parse as best they can · A separate agent-facing artefact maintained alongside · One authored source satisfying both · One authored source with agent views generated from it.
+
+**Rationale.** The last two options are the same decision at different points in the pipeline: the human-readable artefact is the origin. Generation cannot drift from its source; a hand-maintained parallel copy can. Ruling out the separate artefact is the substance of this decision — it removes the failure mode where an agent builds against superseded guidance.
+
+**Consequences.** Work needed to develop reliable skills that can read the site content properly. Wider work by Jenny and Jordy for centralising where these sorts of skills live. Need to consult as it builds.
+
+**Update September 2026.** The site will be public in the long term (4 September); it is currently behind a login. Giving the site content to an agent has proved a useful test of whether the writing is clear.
+
+**Amendment 2 October 2026 (DK-080).** Decisions are no longer all on the site. The site carries the seven product-team decisions; the wiki indexes the rest and links to the repos. This is a conscious deviation from "the kit site is the single source of truth" for decisions. It keeps the substance of this decision: there is still one authored copy of each decision, not a separate agent-facing one.
+
+### DK-083 — Decision record lives in the repo wiki
+Status: SUPERSEDED by DK-080 · Date: 23 September 2026, confirmed October 2026 · Lives in: this wiki · Source ID: ADR-022
+
+**Decision.** The full decision record lives in the kit repository's wiki, not in the site navigation. The decisions people need day to day are written into the site's guidance pages as guidance (for example, branding decisions on the branding page), with links to the record for the full reasoning. Draft and supplementary content can also live in the wiki.
+
+**Why a decision was needed.** The decision record sat in the site navigation alongside Get started, Styles, Components and Patterns, but it is a different kind of content.
+
+**Options considered.** Site navigation · Subpage of Principles on the site · Repo wiki.
+
+**Rationale.** The record is team-level documentation. Site content is for everyday use; anyone who wants the reasoning behind a decision can follow the link.
+
+**Consequences.** This was a conscious deviation from DK-082. On 24 September the record was briefly moved to a subpage of Principles; that was reversed.
+
+**Wiki note.** The design-system repo shows the seven decisions published as a subpage of Principles from 29 September 2026, so on the site the move was not reversed.
+
+**Why it was superseded.** DK-080 keeps the wiki but makes it an index that links to the decisions already in the two repos, instead of holding a full copy of the record.
+
+---
+
+## Fixes needed in the repos
+
+Changes that decisions in this record call for, collected so they can be made in one pass.
+
+| Repo | File or page | Change | Because of |
+|---|---|---|---|
+| design-system | `decisions/corporate-brand-not-applied-to-products` | Mark superseded by the site's branding decision | DK-001 |
+| design-system | `decisions/branding-determined-by-audience` | Mark superseded by the site's branding decision | DK-001 |
+| design-system | `decisions/brand-is-header-font-colour-logo` | Add the footer; make the list closed | DK-010 |
+| design-system | `decisions/publish-guidance-on-design-kit-website` | Reflect that the site carries seven decisions and the wiki indexes the rest | DK-080 |
+| design-system | `components/button/index.mdx` | `decisionRecord` links to `/decisions-record/buttons`, deleted on 9 September | DK-080 |
+| design-system | `get-started/contribute-to-the-design-kit.mdx` | PR template asks for "a provenance tag and status": ask for status (standard or experimental) only | DK-025 |
+| design-system | `get-started/contribute-to-the-design-kit.mdx` | Description says "How the kit forum decides…", left over from the synchronous model | DK-076 |
+| design-system | `get-started/maintain-the-design-kit.mdx` | Replace "[X working days]" with the agreed review deadline | DK-076 |
+| design-system | `get-started/maintain-the-design-kit.mdx` | Name the core team and quarterly debt owners | DK-076 |
+| design-system | `decisions/target-three-workflows` | Call them routes; route 3 = "engineers adding components to an existing product"; "Claude skill/setup" → agent skill/setup; Figma not supported rather than "not a focus for now" | DK-057, DK-005, DK-055 |
+| design-system | `decisions/*` (DK-011 to DK-077) | Change status from "proposal" to accepted | DK-078 |
+| component-library | `docs/architecture/decisions/0002`–`0011` | Change status from "Proposed" to Accepted | DK-078 |
+| component-library | `0011-accessibility-tests.md` | "WCAG 2.0" → "WCAG 2.2 AA"; heading "10." → "11." | DK-052 |
+| component-library | `CONTRIBUTING.md` | "WCAG 2.0 criteria" → "WCAG 2.2 AA" | DK-052 |
+
+---
+
+## Number map
+
+DK- numbers were assigned in page order on 2 October 2026 (DK-083 was the last). Source IDs are the numbers used in each source, and in this wiki before 2 October 2026. SITE- numbers were only ever used in this wiki; the site page lists its seven decisions without numbers. ADR-009 was removed from the draft before reconciliation and has no DK- number; its principle is in DK-008.
+
+| DK | Source ID | Source | Title |
+|---|---|---|---|
+| DK-001 | SITE-1 | Design kit site | We'll brand products according to the needs of their users |
+| DK-002 | SITE-2 | Design kit site | We'll use an adapted version of the GOV.UK Design System |
+| DK-003 | SITE-3 | Design kit site | We'll only extend the GOV.UK Design System where necessary |
+| DK-004 | SITE-4 | Design kit site | We'll optimise the Design Kit for use by AI agents as well as humans |
+| DK-005 | SITE-5 | Design kit site | We'll optimise the Design Kit for designing in code, not Figma |
+| DK-006 | SITE-6 | Design kit site | We'll provide lightweight framework wrappers around plain HTML |
+| DK-007 | SITE-7 | Design kit site | We'll assume that the Design Kit will not have a dedicated team |
+| DK-008 | ADR-018 | Decision record draft (or added 2 Oct 2026) | Three brands: how each brand looks |
+| DK-009 | ADR-019 | Decision record draft (or added 2 Oct 2026) | Typeface by brand |
+| DK-010 | ADR-027 | Decision record draft (or added 2 Oct 2026) | Brand is the product name, header, footer, typeface, brand colour and logo |
+| DK-011 | DS-003 | Design-system repo | Brand is the product name, header, font, brand colour and logo |
+| DK-012 | DS-001 | Design-system repo | The i.AI brand is a corporate brand and is not applied to product interfaces |
+| DK-013 | DS-002 | Design-system repo | Products are branded either GOV.UK or a government department |
+| DK-014 | ADR-025 | Decision record draft (or added 2 Oct 2026) | Extend GOV.UK by adding, built from what already exists |
+| DK-015 | DS-005 | Design-system repo | We will adapt GOV.UK Frontend to meet our needs |
+| DK-016 | DS-004 | Design-system repo | We will use GOV.UK Frontend as our basis |
+| DK-017 | DS-006 | Design-system repo | We will document where we have departed from GOV.UK Frontend and why |
+| DK-018 | ADR-006 | Decision record draft (or added 2 Oct 2026) | Deviations recorded against fixed minimum fields |
+| DK-019 | DS-007 | Design-system repo | We will record deviations as answers to pain points rather than starting places for products |
+| DK-020 | ADR-001 | Decision record draft (or added 2 Oct 2026) | All adapted components are easily reversible to GDS |
+| DK-021 | ADR-002 | Decision record draft (or added 2 Oct 2026) | Bespoke components will remain in any conversion to full GDS |
+| DK-022 | ADR-007 | Decision record draft (or added 2 Oct 2026) | New components will be standalone as part of the i.AI kit |
+| DK-023 | ADR-008 | Decision record draft (or added 2 Oct 2026) | Target GOV.UK Frontend v6.5.0 |
+| DK-024 | ADR-004 | Decision record draft (or added 2 Oct 2026) | Theme with tokens (CSS variables), not hardcoded values |
+| DK-025 | ADR-029 | Decision record draft (or added 2 Oct 2026) | Components are standard or experimental |
+| DK-026 | ADR-005 | Decision record draft (or added 2 Oct 2026) | Every component carries a provenance tag |
+| DK-027 | ADR-013 | Decision record draft (or added 2 Oct 2026) | The kit site declares what is canonical and what is derived |
+| DK-028 | DS-008 | Design-system repo | We will develop our own component library based on GOV.UK Frontend |
+| DK-029 | ADR-031 | Decision record draft (or added 2 Oct 2026) | Does the frontend package bundle GOV.UK Frontend, or hold only the i.AI extensions? |
+| DK-030 | ADR-012 | Decision record draft (or added 2 Oct 2026) | Combine GOV.UK and i.AI CSS and JS into individual files |
+| DK-031 | DS-009 | Design-system repo | We will hold single CSS and JS files that work with HTML as a basis of the component library |
+| DK-032 | CL-0002 | Component-library repo | One npm package for central CSS and JS |
+| DK-033 | ADR-032 | Decision record draft (or added 2 Oct 2026) | Which frameworks does the component library support? |
+| DK-034 | ADR-033 | Decision record draft (or added 2 Oct 2026) | Are i.AI projects built in Astro? |
+| DK-035 | DS-010 | Design-system repo | Lightweight framework-specific wrappers |
+| DK-036 | CL-0003 | Component-library repo | Light framework packages |
+| DK-037 | ADR-015 | Decision record draft (or added 2 Oct 2026) | Component library: React is the first framework to support, Svelte later |
+| DK-038 | ADR-020 | Decision record draft (or added 2 Oct 2026) | Component library ships as an npm package |
+| DK-039 | ADR-011 | Decision record draft (or added 2 Oct 2026) | Component library architecture: Web Components with a React wrapper |
+| DK-040 | ADR-010 | Decision record draft (or added 2 Oct 2026) | Component library to start with HTML |
+| DK-041 | ADR-016 | Decision record draft (or added 2 Oct 2026) | Component library: import structure |
+| DK-042 | CL-0001 | Component-library repo | Record architecture decisions |
+| DK-043 | CL-0004 | Component-library repo | Gallery folder for working in and testing components |
+| DK-044 | CL-0005 | Component-library repo | Test driven, agent assisted authoring |
+| DK-045 | CL-0006 | Component-library repo | Match GOV.UK tests |
+| DK-046 | CL-0007 | Component-library repo | i.AI variant tests |
+| DK-047 | CL-0008 | Component-library repo | Match expected HTML tests for new components |
+| DK-048 | CL-0009 | Component-library repo | Behavioural Playwright tests for new components |
+| DK-049 | CL-0010 | Component-library repo | Visual regression tests |
+| DK-050 | CL-0011 | Component-library repo | Accessibility tests |
+| DK-051 | ADR-034 | Decision record draft (or added 2 Oct 2026) | Which class prefix do i.AI additions use? |
+| DK-052 | ADR-035 | Decision record draft (or added 2 Oct 2026) | Components meet WCAG 2.2 AA |
+| DK-053 | ADR-017 | Decision record draft (or added 2 Oct 2026) | Agents read GitHub directly; no MCP for now |
+| DK-054 | ADR-023 | Decision record draft (or added 2 Oct 2026) | The kit is called the i.AI Design Kit |
+| DK-055 | ADR-024 | Decision record draft (or added 2 Oct 2026) | Multiple routes into the kit, never AI-only |
+| DK-056 | IDR-001 | Decision record draft | Design-to-build follows a six-step workflow |
+| DK-057 | DS-012 | Design-system repo | We will target the three routes used in i.AI |
+| DK-058 | IDR-015 | Decision record draft | Design-to-build workflows and the three routes the kit serves |
+| DK-059 | IDR-004 | Decision record draft | All three design-to-build workflows are formally supported |
+| DK-060 | IDR-016 | Decision record draft | Content principles for the kit |
+| DK-061 | ADR-028 | Decision record draft (or added 2 Oct 2026) | Information density is solved per product through layout patterns |
+| DK-062 | ADR-003 | Decision record draft (or added 2 Oct 2026) | Tighter spacing and higher information density |
+| DK-063 | ADR-030 | Decision record draft (or added 2 Oct 2026) | One thing per page in app-style products |
+| DK-064 | IDR-009 | Decision record draft | Horizontal layout option |
+| DK-065 | IDR-012 | Decision record draft | External public page and internal app structure |
+| DK-066 | IDR-013 | Decision record draft | Navigation below the header is tailored to each product |
+| DK-067 | IDR-002 | Decision record draft | Toggle omits disabled states |
+| DK-068 | IDR-003 | Decision record draft | Toggle built on an accessible pattern with a precedent |
+| DK-069 | IDR-005 | Decision record draft | Card prominence and interactivity are independent axes |
+| DK-070 | IDR-006 | Decision record draft | Clickable cards fill on hover |
+| DK-071 | IDR-007 | Decision record draft | Card link treatment |
+| DK-072 | IDR-008 | Decision record draft | Card icons are introduced in markup |
+| DK-073 | IDR-010 | Decision record draft | Adapted components: subtle variants |
+| DK-074 | IDR-014 | Decision record draft | Tertiary button built from existing styles |
+| DK-075 | IDR-011 | Decision record draft | Adapted components: buttons |
+| DK-076 | ADR-021 | Decision record draft (or added 2 Oct 2026) | Federated, high-trust contribution model |
+| DK-077 | DS-013 | Design-system repo | We will design a maintenance model that does not require a dedicated team |
+| DK-078 | ADR-036 | Decision record draft (or added 2 Oct 2026) | Current decisions are accepted as of 2 October 2026 |
+| DK-079 | ADR-037 | Decision record draft (or added 2 Oct 2026) | One numbering scheme for all decisions |
+| DK-080 | ADR-026 | Decision record draft (or added 2 Oct 2026) | The site carries product-team decisions; the wiki indexes all decisions |
+| DK-081 | DS-011 | Design-system repo | We will publish all guidance and rationale on the design kit website |
+| DK-082 | ADR-014 | Decision record draft (or added 2 Oct 2026) | The kit is written once for both human and agent readers |
+| DK-083 | ADR-022 | Decision record draft (or added 2 Oct 2026) | Decision record lives in the repo wiki |
+
+---
+
+## Change history
+
+| Topic | What changed | When | Now recorded in |
+|---|---|---|---|
+| Buttons | Rounded corners, blue primary, light blue secondary (repo record "Buttons" and DK-075) → repo record deleted → tertiary button built from existing styles | 24 Aug → 7 Sept (DK-074) → 9 Sept (repo record deleted) | DK-074 |
+| Deviation example | "Should not start with a side navigation" → "should not start with a two panel layout" | 15 Sept → 18 Sept | DK-019 |
+| Component authoring | Generator scripts producing framework versions from HTML-like source → AI-assisted authoring backed by tests | Before 18 Sept → 18 Sept | DK-044 |
+| Brands | Two brands, GOV.UK or department, with no i.AI product brand (DK-012, DK-013) → three brands including i.AI (DK-008) → published as DK-001; DK-008's scope aligned to DK-001 | 4/15 Sept → 23 Sept → 29 Sept → 2 Oct | DK-001, DK-008 |
+| i.AI products and the corporate brand | Corporate brand not applied to products (DK-012) → i.AI products do not need to align with the corporate brand → i.AI-branded products feel part of the corporate brand family, using selected elements | 4/15 Sept → 23 Sept → 2 Oct | DK-008 |
+| i.AI header | Black masthead → light header with the i.AI logo | 23 Sept | DK-008 |
+| i.AI brand colours | Pink and black → pink only | 23 Sept → 24 Sept | DK-008 |
+| Departmental header | Crest swap only → generic header, black by default, recoloured to the department's colour on request | 4 Sept → 23 Sept | DK-008 |
+| Adapt or add | Adapt GOV.UK for three pain points (repo record, deleted 15 Sept) → extend by adding, styles fixed (DK-014) → "adapt and extend" (DK-015) → adapted version that adds, changing styles only for brand (DK-002, DK-003) | 24 Aug → 4/7 Sept → 15 Sept → 29 Sept | DK-003, DK-014 |
+| Workflows, routes and Figma | Three research workflows supported (DK-059) + three user paths (4 Sept) → "not supporting Figma or the Prototype Kit" softened to "not focusing on for now" (DK-057) → workflows and routes merged (DK-058) → "We won't support Figma" (DK-005) → routes only, Figma not supported by the kit | Aug / 4 Sept → 15 Sept → Oct draft → 29 Sept → 2 Oct | DK-057, DK-005 |
+| Governance model | Fortnightly synchronous group with rotating roles (Foundation vision paper) → federated, asynchronous PR review (DK-076) → repo still describes a regular open session (DK-077 first draft) → Slack channel and PR model (DK-077) → no dedicated team (DK-007), with a part-time core team, fortnightly scan and quarterly debt time in the site guidance | Aug → 7 Sept → 15 Sept → 16 Sept → 29 Sept | DK-007, DK-076 |
+| Component architecture and distribution | Web Components core with a React wrapper first (DK-039, DK-037) → generator from one HTML source, copied into repos with npx → npm package (DK-028) → generator dropped for AI-assisted authoring with tests; central package plus one per framework (DK-032, DK-036, DK-044) → published as wrappers around plain HTML (DK-006) | Aug → 4 Sept → 4/15 Sept → 18 Sept → 29 Sept | DK-028, DK-032, DK-044, DK-006 |
+| Frameworks | React first, Svelte later (DK-037) → React, Svelte, Solid, Web Components (DK-035) → plus Astro (DK-036) → published without Astro (DK-006); code has Astro and no Web Components | Aug → 15 Sept → 18 Sept → 29 Sept | DK-033 (to decide) |
+| Spacing and density | Tighter spacing for every brand (DK-062) → stock spacing, density solved per product through patterns | Aug → 2 Oct | DK-061 |
+| Component labels | Provenance tags As-is, Adapted, New (DK-026) → standard (no label) or experimental (labelled) | Aug → date to confirm | DK-025 |
+| One thing per page | Pain point in the repo record "Adapt the GOV.UK Design System" → record deleted, no decision → reopened as a decision to make | 24 Aug → 15 Sept → 2 Oct | DK-063 |
+| What counts as brand | Header, font, brand colour and logo, "nothing else" (DK-011 first draft) → product name added (DK-011) → "mainly" header, typeface, primary colour and logo (DK-008) → closed list of six, adding the footer (DK-010) | 15 Sept → 15 Sept → 23 Sept → 2 Oct | DK-010 |
+| Typeface for i.AI products | Unresolved → Helvetica Neue proposed → compare Helvetica Neue with Inter → Inter | Aug → 23 Sept → 24 Sept | DK-009 |
+| GDS Transport | "Cannot be used" → use GOV.UK Frontend defaults → use only on the GOV.UK domain | 23 Sept → 24 Sept → Oct 2026 | DK-009 |
+| Location of the decision record | Site navigation → full record in the repo wiki → subpage of Principles → repo wiki → seven product-team decisions on the site, wiki as index over both repos | Aug → 23 Sept → 24 Sept and 29 Sept → Oct → 2 Oct | DK-080 |
+| GOV.UK reference | "GOV.UK Design System" → "GOV.UK Frontend" in DK-016 and DK-017 | 15 Sept | DK-016, DK-017 |
+
+---
+
+## Still to decide or confirm
+
+All conflicts between sources have been worked through (see the [Resolution log](#resolution-log)). These items were left for someone else to decide or confirm:
+
+| Item | Status | Suggested owner |
+|---|---|---|
+| DK-063 — One thing per page in app-style products | To decide | Design |
+| DK-029 — Does the frontend package bundle GOV.UK Frontend? | To decide | Component library engineers |
+| DK-033 — Which frameworks the component library supports | To decide | Component library engineers |
+| DK-034 — Are i.AI projects built in Astro? | To confirm | Engineering |
+| DK-040 — Does the copy-and-paste HTML route still apply? | To confirm | Engineering |
+| DK-023 — Pin GOV.UK Frontend at a minimum of 6.5.0, or allow any v6? | Open | Component library engineers |
+| DK-051 — Which class prefix i.AI additions use | To decide | Component library engineers |
+| DK-025 — Date the provenance tags were replaced by standard and experimental | To confirm | Design |
+| DK-071 — Whether "Layer 2" still means anything without the old brand categories | To check | Design |
+| DK-078 — How future decisions move from proposal to accepted | Open | Design and engineering leads |
