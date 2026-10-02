@@ -9,10 +9,7 @@ Each decision records what was decided, why a decision was needed, the options c
 - **ADR (architecture decision record):** how the kit is built, distributed and maintained
 - **IDR (interaction decision record):** how components and patterns look and behave
 
-## Status
+## How it works
 
-- **Accepted:** agreed and in use
-- **Proposed:** recommended but not yet agreed
-
-See the [[Decision index]] for the full list with statuses.
-
+- **Every decision has one DK- number** (DK-079). The [Number map](#number-map) gives the ID each decision had in its source.
+- **Decisions that live in a repo or on the site** are listed with a summary and a link. The source copy is the decision; this page does not repeat it. 
