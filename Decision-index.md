@@ -6,8 +6,6 @@ Jump to a topic:
 - [Brand](#brand)
 - [GOV.UK basis and handover](#govuk-basis-and-handover)
 - [Theming and component status](#theming-and-component-status)
-- [Component library](#component-library)
-- [Testing and accessibility](#testing-and-accessibility)
 - [Using the kit](#using-the-kit)
 - [Layout and navigation](#layout-and-navigation)
 - [Components](#components)
