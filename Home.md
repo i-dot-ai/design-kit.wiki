@@ -1,6 +1,6 @@
 # i.AI design kit decisions
 
-This wiki records the [decisions](summary table) made during the initial i.AI design kit sprint in Autumn 2026. It covers how we build on GOV.UK Frontend, how products are themed and branded, and how the kit is built and used.
+This wiki records the [decisions](https://github.com/i-dot-ai/i-ai-design-system/wiki/Decision-index) made during the initial i.AI design kit sprint in Autumn 2026. It covers how we build on GOV.UK Frontend, how products are themed and branded, and how the kit is built and used.
 
 Each decision records what was decided, why a decision was needed, the options considered and the consequences. The aim is that anyone can follow the reasoning, not just the outcome.
 
