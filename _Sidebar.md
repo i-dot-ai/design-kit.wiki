@@ -1,8 +1,7 @@
 ### Get started
 - [[Home]]
 
-### Decision record
-- [[Decision record]]
+### Decisions by topic
 - [Decision record](https://github.com/i-dot-ai/i-ai-design-system/wiki/Decision-index#decision-record)
 - [Brand](https://github.com/i-dot-ai/i-ai-design-system/wiki/Decision-index#brand)
 - [GOV.UK basis and handover](https://github.com/i-dot-ai/i-ai-design-system/wiki/Decision-index#govuk-basis-and-handover)
