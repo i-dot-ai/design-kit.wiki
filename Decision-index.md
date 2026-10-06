@@ -29,7 +29,7 @@ Jump to a topic:
 
 ### GOV.UK basis and handover
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
 | ADR&#8209;002 | Start with the GOV.UK Design System | ACCEPTED |
 | ADR&#8209;003 | Extend GOV.UK only where needed | ACCEPTED |
@@ -37,57 +37,55 @@ Jump to a topic:
 
 ### Theming and component status
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
 | ADR&#8209;005 | Theme with tokens (CSS variables), not hardcoded values | ACCEPTED |
 | ADR&#8209;006 | Components are standard or experimental | ACCEPTED |
 
 ### Component library
 
-| ID | Decision | Status |
-|---|---|---|
 | Recorded in the component-library repo |
 
 
 ### Using the kit
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| ADR-019 | The kit is called the i.AI Design Kit | ACCEPTED |
-| ADR-020 | We'll optimise the Design Kit for use by AI agents as well as humans | ACCEPTED, amended by ADR-001 |
-| ADR-021 | Agents read GitHub directly; no MCP for now | ACCEPTED |
-| ADR-022 | The kit is accessible by humans and AI | ACCEPTED |
-| ADR-023 | We'll optimise the Design Kit for designing in code, not Figma | ACCEPTED |
-| ADR-024 | We will target the three routes used in i.AI | ACCEPTED |
-| IDR-004 | Content principles for the kit | ACCEPTED |
+| ADR&#8209;019 | The kit is called the i.AI Design Kit | ACCEPTED |
+| ADR&#8209;020 | We'll optimise the Design Kit for use by AI agents as well as humans | ACCEPTED, amended by ADR-001 |
+| ADR&#8209;021 | Agents read GitHub directly; no MCP for now | ACCEPTED |
+| ADR&#8209;022 | The kit is accessible by humans and AI | ACCEPTED |
+| ADR&#8209;023 | We'll optimise the Design Kit for designing in code, not Figma | ACCEPTED |
+| ADR&#8209;024 | We will target the three routes used in i.AI | ACCEPTED |
+| IDR&#8209;004 | Content principles for the kit | ACCEPTED |
 
 ### Layout and navigation
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR-005 | Horizontal layout option | ACCEPTED |
-| IDR-006 | Information density is solved per product through layout patterns | ACCEPTED |
-| IDR-007 | One thing per page in app-style products | TO DECIDE |
-| IDR-008 | External public page and internal app structure | ACCEPTED |
+| IDR&#8209;005 | Horizontal layout option | ACCEPTED |
+| IDR&#8209;006 | Information density is solved per product through layout patterns | ACCEPTED |
+| IDR&#8209;007 | One thing per page in app-style products | TO DECIDE |
+| IDR&#8209;008 | External public page and internal app structure | ACCEPTED |
 
 ### Components
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR-009 | Toggle: an accessible pattern with no disabled state | ACCEPTED |
-| IDR-010 | Card prominence and interactivity are independent axes | ACCEPTED |
-| IDR-011 | Clickable cards fill on hover | ACCEPTED |
-| IDR-012 | Card link treatment | ACCEPTED |
-| IDR-013 | Card icons are introduced in markup | ACCEPTED |
-| IDR-014 | Subtle variants of input components | ACCEPTED |
-| IDR-015 | Tertiary button built from existing styles | ACCEPTED |
+| IDR&#8209;009 | Toggle: an accessible pattern with no disabled state | ACCEPTED |
+| IDR&#8209;010 | Card prominence and interactivity are independent axes | ACCEPTED |
+| IDR&#8209;011 | Clickable cards fill on hover | ACCEPTED |
+| IDR&#8209;012 | Card link treatment | ACCEPTED |
+| IDR&#8209;013 | Card icons are introduced in markup | ACCEPTED |
+| IDR&#8209;014 | Subtle variants of input components | ACCEPTED |
+| IDR&#8209;015 | Tertiary button built from existing styles | ACCEPTED |
 
 ### Contribution and maintenance
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| ADR-025 | We'll assume that the Design Kit will not have a dedicated team | ACCEPTED |
-| ADR-026 | Federated, high-trust contribution model | ACCEPTED |
+| ADR&#8209;025 | We'll assume that the Design Kit will not have a dedicated team | ACCEPTED |
+| ADR&#8209;026 | Federated, high-trust contribution model | ACCEPTED |
 
 ---
 
