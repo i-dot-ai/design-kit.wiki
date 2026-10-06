@@ -46,25 +46,8 @@ Jump to a topic:
 
 | ID | Decision | Status |
 |---|---|---|
-| ADR-007 | We will develop our own component library based on GOV.UK Frontend | ACCEPTED |
-| ADR-008 | Component library to start with HTML | ACCEPTED |
-| ADR-009 | Single CSS and JS files that work with HTML as the basis of the component library ⚠ | ACCEPTED |
-| ADR-010 | Combine GOV.UK and i.AI CSS and JS into individual files ⚠ | ACCEPTED in the draft; in question (ADR-011) |
-| ADR-011 | Does the frontend package bundle GOV.UK Frontend, or hold only the i.AI extensions? | TO DECIDE |
-| ADR-012 | Lightweight framework-specific wrappers ⚠ | ACCEPTED |
-| ADR-013 | We'll provide lightweight framework wrappers around plain HTML ⚠ | ACCEPTED |
-| ADR-014 | Which frameworks does the component library support? | TO DECIDE |
-| ADR-015 | Are i.AI projects built in Astro? | TO CONFIRM |
-| ADR-016 | Component library: import structure | ACCEPTED |
-| ADR-017 | Which class prefix do i.AI additions use? | TO DECIDE |
-| CL-0001 to CL-0005 | Recorded in the component-library repo | – |
+| Recorded in the component-library repo | – | – |
 
-### Testing and accessibility
-
-| ID | Decision | Status |
-|---|---|---|
-| CL-0006 to CL-0011 | Recorded in the component-library repo | – |
-| ADR-018 | Components meet WCAG 2.2 AA | ACCEPTED |
 
 ### Using the kit
 
