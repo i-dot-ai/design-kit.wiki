@@ -42,11 +42,6 @@ Jump to a topic:
 | ADR&#8209;005 | Theme with tokens (CSS variables), not hardcoded values | ACCEPTED |
 | ADR&#8209;006 | Components are standard or experimental | ACCEPTED |
 
-### Component library
-
-| Recorded in the component-library repo |
-
-
 ### Using the kit
 
 | ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
@@ -79,6 +74,10 @@ Jump to a topic:
 | IDR&#8209;013 | Card icons are introduced in markup | ACCEPTED |
 | IDR&#8209;014 | Subtle variants of input components | ACCEPTED |
 | IDR&#8209;015 | Tertiary button built from existing styles | ACCEPTED |
+
+### Component library
+
+Recorded in the [component library repo](https://github.com/i-dot-ai/component-library/tree/main/docs/architecture/decisions)
 
 ### Contribution and maintenance
 
