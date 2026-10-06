@@ -31,22 +31,22 @@ Jump to a topic:
 
 | ID | Decision | Status |
 |---|---|---|
-| ADR-002 | Start with the GOV.UK Design System | ACCEPTED |
-| ADR-003 | Extend GOV.UK only where needed | ACCEPTED |
-| ADR-004 | Target GOV.UK Frontend v6.5.0 | ACCEPTED |
+| ADR&#8209;002 | Start with the GOV.UK Design System | ACCEPTED |
+| ADR&#8209;003 | Extend GOV.UK only where needed | ACCEPTED |
+| ADR&#8209;004 | Target GOV.UK Frontend v6.5.0 | ACCEPTED |
 
 ### Theming and component status
 
 | ID | Decision | Status |
 |---|---|---|
-| ADR-005 | Theme with tokens (CSS variables), not hardcoded values | ACCEPTED |
-| ADR-006 | Components are standard or experimental | ACCEPTED |
+| ADR&#8209;005 | Theme with tokens (CSS variables), not hardcoded values | ACCEPTED |
+| ADR&#8209;006 | Components are standard or experimental | ACCEPTED |
 
 ### Component library
 
 | ID | Decision | Status |
 |---|---|---|
-| Recorded in the component-library repo | – | – |
+| Recorded in the component-library repo |
 
 
 ### Using the kit
