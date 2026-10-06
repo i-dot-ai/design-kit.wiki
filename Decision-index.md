@@ -15,17 +15,17 @@ Jump to a topic:
 
 ### Decision record
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| ADR-001 | The site carries product-team decisions; the wiki indexes all decisions | ACCEPTED |
+| ADR&#8209;001 | The site carries product-team decisions; the wiki indexes all decisions | ACCEPTED |
 
 ### Brand
 
-| ID | Decision | Status |
+| ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR-001 | We'll brand products according to the needs of their users | ACCEPTED |
-| IDR-002 | Brand is the product name, header, service navigation, footer, typeface, brand colour and logo | ACCEPTED |
-| IDR-003 | Three brands: how each brand looks | ACCEPTED |
+| IDR&#8209;001 | We'll brand products according to the needs of their users | ACCEPTED |
+| IDR&#8209;002 | Brand is the product name, header, service navigation, footer, typeface, brand colour and logo | ACCEPTED |
+| IDR&#8209;003 | Three brands: how each brand looks | ACCEPTED |
 
 ### GOV.UK basis and handover
 
