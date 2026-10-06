@@ -75,9 +75,7 @@ Jump to a topic:
 | IDR&#8209;014 | Subtle variants of input components | ACCEPTED |
 | IDR&#8209;015 | Tertiary button built from existing styles | ACCEPTED |
 
-### Component library
-
-Recorded in the [component library repo](https://github.com/i-dot-ai/component-library/tree/main/docs/architecture/decisions)
+[Component library decisions repo](https://github.com/i-dot-ai/component-library/tree/main/docs/architecture/decisions)
 
 ### Contribution and maintenance
 
