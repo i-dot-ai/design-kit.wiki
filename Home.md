@@ -11,5 +11,5 @@ Each decision records what was decided, why a decision was needed, the options c
 
 ## How it works
 
-- **Every decision has one DK- number** (DK-079). The [Number map](#number-map) gives the ID each decision had in its source.
+- **Every decision has one number**.
 - **Decisions that live in a repo or on the site** are listed with a summary and a link. The source copy is the decision; this page does not repeat it. 
