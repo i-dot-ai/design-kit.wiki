@@ -13,3 +13,16 @@ Each decision records what was decided, why a decision was needed, the options c
 
 - **Every decision has one number**.
 - **Decisions that live in a repo or on the site** are listed with a summary and a link. The source copy is the decision; this page does not repeat it. 
+
+# Find by topic:
+
+- [Decision record](#decision-record)
+- [Brand](#brand)
+- [GOV.UK basis and handover](#govuk-basis-and-handover)
+- [Theming and component status](#theming-and-component-status)
+- [Component library](#component-library)
+- [Testing and accessibility](#testing-and-accessibility)
+- [Using the kit](#using-the-kit)
+- [Layout and navigation](#layout-and-navigation)
+- [Components](#components)
+- [Contribution and maintenance](#contribution-and-maintenance)
