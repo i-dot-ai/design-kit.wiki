@@ -14,7 +14,7 @@ Each decision records what was decided, why a decision was needed, the options c
 - **Every decision has one number**.
 - **Decisions that live in a repo or on the site** are listed with a summary and a link. The source copy is the decision; this page does not repeat it. 
 
-# Find by topic:
+## Find by topic:
 
 - [Decision record](#decision-record)
 - [Brand](#brand)
