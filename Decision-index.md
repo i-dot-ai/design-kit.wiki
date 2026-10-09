@@ -184,12 +184,12 @@ these is enough to shift the two brands set out in [IDR-002](#IDR-002---products
 
 This also allows us to use the GOV.UK Frontend for all our products.
 
-### IDR-004 -  The i.AI brand colour will be used in our products
+### IDR-004 -  The i.AI brand colour will be used for internal i.AI products
 Status: ACCEPTED (supersedes IDR-001)
 
 #### Context
 
-The i.AI brand colour is the brand of our department
+The i.AI brand colour is the brand of our department.
 
 #### Decision
 
@@ -221,7 +221,7 @@ All three brands run the same kit functionality and differ by theme only.
 
 **Open.** How users respond to pink, which has had internal pushback. Whether i.AI products keep standard blue links and green buttons. Who decides which brand a new product carries.
 
-### IDR-006 — Brand is the product name, header, service navigation, footer, typeface, brand colour and logo
+### IDR-006 — A product brand is it's product name, header, service navigation, footer, typeface, brand colour and logo
 Status: ACCEPTED · Date: 6 October 2026 · Source: new; merges Draft ADR-019, Draft ADR-027, DS-003 and Draft IDR-013
 (Supersedes IDR-003)
 
@@ -233,7 +233,7 @@ Status: ACCEPTED · Date: 6 October 2026 · Source: new; merges Draft ADR-019, D
 
 #### Decision
 
-Brand is a closed list of seven elements: the product name, header, service navigation, footer, typeface, brand colour and logo. Changing these is enough to move a product between the three brands. Nothing else counts as brand.
+For the purposes of the Design Kit, a product brand consists of seven elements: the product name, header, service navigation, footer, typeface, brand colours and logo. Changing these is enough to move a product between the three brands. Nothing else counts as brand.
 
 *Typeface.*
 - i.AI-branded products use Inter, with the font stack Inter, Helvetica, Arial.
