@@ -21,9 +21,12 @@ Jump to a topic:
 
 | ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR&#8209;001 | We'll brand products according to the needs of their users | ACCEPTED |
-| IDR&#8209;002 | Brand is the product name, header, service navigation, footer, typeface, brand colour and logo | ACCEPTED |
-| IDR&#8209;003 | Three brands: how each brand looks | ACCEPTED |
+| IDR&#8209;001 | The i.AI brand is a corporate brand and is not applied to product interfaces | SUPERSEDED |
+| IDR&#8209;002 | Products are branded either GOV.UK or a government department | SUPERSEDED |
+| IDR&#8209;003 | Brand is the product name, header, font, brand colour and logo | SUPERSEDED |
+| IDR&#8209;004 | The i.AI brand colour will be used in our products | ACCEPTED |
+| IDR&#8209;005 | Three brands: how each brand looks | ACCEPTED |
+| IDR&#8209;006 | Brand is the product name, header, service navigation, footer, typeface, brand colour and logo | ACCEPTED |
 
 ### GOV.UK basis and handover
 
@@ -56,22 +59,22 @@ Jump to a topic:
 
 | ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR&#8209;005 | Horizontal layout option | ACCEPTED |
-| IDR&#8209;006 | Information density is solved per product through layout patterns | ACCEPTED |
-| IDR&#8209;007 | One thing per page in app-style products | TO DECIDE |
-| IDR&#8209;008 | External public page and internal app structure | ACCEPTED |
+| IDR&#8209;007 | Horizontal layout option | ACCEPTED |
+| IDR&#8209;008 | Information density is solved per product through layout patterns | ACCEPTED |
+| IDR&#8209;009 | One thing per page in app-style products | TO DECIDE |
+| IDR&#8209;010 | External public page and internal app structure | ACCEPTED |
 
 ### Components
 
 | ID <img width="110"> | Decision <img width="680"> | Status <img width="110"> |
 |---|---|---|
-| IDR&#8209;009 | Toggle: an accessible pattern with no disabled state | ACCEPTED |
-| IDR&#8209;010 | Card prominence and interactivity are independent axes | ACCEPTED |
-| IDR&#8209;011 | Clickable cards fill on hover | ACCEPTED |
-| IDR&#8209;012 | Card link treatment | ACCEPTED |
-| IDR&#8209;013 | Card icons are introduced in markup | ACCEPTED |
-| IDR&#8209;014 | Subtle variants of input components | ACCEPTED |
-| IDR&#8209;015 | Tertiary button built from existing styles | ACCEPTED |
+| IDR&#8209;011 | Toggle: an accessible pattern with no disabled state | ACCEPTED |
+| IDR&#8209;012 | Card prominence and interactivity are independent axes | ACCEPTED |
+| IDR&#8209;013 | Clickable cards fill on hover | ACCEPTED |
+| IDR&#8209;014 | Card link treatment | ACCEPTED |
+| IDR&#8209;015 | Card icons are introduced in markup | ACCEPTED |
+| IDR&#8209;016 | Subtle variants of input components | ACCEPTED |
+| IDR&#8209;017 | Tertiary button built from existing styles | ACCEPTED |
 
 [Component library decisions repo](https://github.com/i-dot-ai/component-library/tree/main/docs/architecture/decisions)
 
@@ -104,42 +107,106 @@ Status: ACCEPTED · Date: 2 October 2026 · Amends ADR-020 · Source: Draft ADR-
 
 ## Brand
 
-### IDR-001 — We'll brand products according to the needs of their users
-Status: ACCEPTED · Published on the site · Date: 29 September 2026 · Source: SITE-1
+### IDR-001 -  The i.AI brand is a corporate brand and is not applied to product interfaces
+Status: SUPERSEDED ### IDR-004
 
-**Summary.** Each product is branded according to the needs of its users. A product that is part of a public service on GOV.UK, or for use across the civil service, is branded GOV.UK. A product for internal use in a department is branded as that department. Internal i.AI products, early experiments from i.AI, and sites that promote i.AI as an organisation can be branded i.AI.
+#### Context
 
-### IDR-002 — Brand is the product name, header, service navigation, footer, typeface, brand colour and logo
-Status: ACCEPTED · Date: 6 October 2026 · Source: new; merges Draft ADR-019, Draft ADR-027, DS-003 and Draft IDR-013
+The i.AI brand is our corporate brand, used for things like our website,
+decks, communications and recruitment. It was designed primarily to 
+advertise i.AI to potential hires and present us as a modern place to work.
 
-**Context.** Under ADR-003, existing styles can only change where they form part of a brand, so this list decides what each brand may restyle.
+We have different aims for our products. Namely, to be easy to use, 
+accessible and trustworthy.
 
-**Decision.** Brand is a closed list of seven elements: the product name, header, service navigation, footer, typeface, brand colour and logo. Changing these is enough to move a product between the three brands. Nothing else counts as brand.
+#### Decision
 
-*Typeface.*
-- i.AI-branded products use Inter, with the font stack Inter, Helvetica, Arial.
-- GOV.UK-branded products on the GOV.UK domain use GDS Transport through GOV.UK Frontend defaults, with no overrides and no other fallback.
-- Products not on the GOV.UK domain use GOV.UK Frontend's fallback stack (Helvetica, Arial).
+We will not use the i.AI brand to brand the products we build.
 
-*Navigation.* The service navigation is styled by brand. What it contains, and any further navigation such as a sidebar or a customised top bar, is tailored to each product. Wider templates are acceptable where there is a good reason, such as complex tables or maps.
+### IDR-002 - Products are branded either GOV.UK or a government department
+Status: SUPERSEDED ### IDR-005
 
-**Rationale.** A closed list makes ADR-003 checkable: a style change either touches one of these elements or needs a case of its own. The header, service navigation and footer all carry brand marks. Teams want the header for legitimacy but need flexibility in navigation for data-heavy products. Inter completes the i.AI brand's typeface, colour and logo. GDS Transport is licensed for the GOV.UK domain only.
+#### Context
 
-**Consequences.**
-- The header, service navigation and footer components each need a version for each brand.
-- Inter adds a font download, and switching brand needs a layout check.
+Using GOV.UK or branded as a government department is best practice for 
+building products inside the government. It has the benefit of trustworthiness 
+and means we do not need to create a new brand identity for our products.
 
-**Open.**
-- Whether brand colour extends to links and buttons in i.AI-branded and departmental products.
-- The GDS Transport and crown licensing position for civil servant tools outside a GOV.UK service domain.
-- The typeface for departmental products.
+##### Decision
 
-### IDR-003 — Three brands: how each brand looks
+Products are branded as one of two options, depending on their audience:
+
+- **A government department**, when the product is for a specific department's
+  use. If it is not tied to a specific department, the department is i.AI and
+  the generic header is used.
+- **GOV.UK**, when the product is for use by the general public or across the
+  public sector.
+
+The department brand is the default. A product that is experimental or unsure
+starts here and can switch to a different department or GOV.UK later.
+
+#### Consequence
+
+Most products start as department-branded and move to GOV.UK as they are rolled
+out more widely, rather than starting as GOV.UK.
+
+This allows us to take advantage of using the GOV.UK Frontend
+
+### IDR-003 — Brand is the product name, header, font, brand colour and logo
+Status: SUPERSEDED ### IDR-004
+
+## Context
+
+[IDR-002](#IDR-002---products-are-branded-either-gov.k-or-a-government-department) states that 
+we will need products that are branded either full GOV.UK or as a government 
+department.
+
+We therefore need to know how to switch between the different brands in a way 
+that enables us to use the same functionality to avoid having two design 
+systems.
+
+The [Service Manual guidance on when your product is not in 
+GOV.UK](https://www.gov.uk/service-manual/design/making-your-service-look-like-govuk) 
+states that to use the GOV.UK Frontend when you are not GOV.UK your 
+product must **not**:
+
+- identify itself as being part of GOV.UK
+- use the crown or GOV.UK logotype in the header
+- use the GDS Transport typeface
+- suggest that it’s an official UK government website if it’s not
+- use the GOV.UK brand colours
+
+## Decision
+
+Brand is the prodcut name, header, font, brand colour and the logo. Changing 
+these is enough to shift the two brands set out in [IDR-002](#IDR-002---products-are-branded-either-gov.k-or-a-government-department)
+
+## Consequences
+
+This also allows us to use the GOV.UK Frontend for all our products.
+
+### IDR-004 -  The i.AI brand colour will be used in our products
+Status: ACCEPTED ### superseddes IDR-001
+
+#### Context
+
+The i.AI brand colour is the brand of our department
+
+#### Decision
+
+We **will** use the i.AI brand to brand the products we build.
+
+#### Consequences
+- I.AI products are branded differently to department products
+- The pink is striking and needs to be managed in products - see IDR-006
+
+### IDR-005 — Three brands: how each brand looks
 Status: ACCEPTED · Date: 4 and 23 September 2026, aligned 2 October 2026 · Source: Draft ADR-018
+Supercedes IDR-002
 
 **Context.** Products sat on an implicit spectrum from close to GOV.UK to far from it, with no shared vocabulary. Experimental products carrying the GOV.UK brand create reputational risk.
 
-**Decision.** Every product carries one of three brands, chosen by the needs of its users (IDR-001), not by its stage: a prototype of a GOV.UK product carries GOV.UK branding. Each brand changes only the elements in IDR-002.
+**Decision.** Every product carries one of three brands. Each brand changes only the elements in IDR-002.
 
 - **GOV.UK:** blue header with the crown, GDS Transport, green buttons, everything else standard.
 - **i.AI:** light header with the i.AI logo, Inter, and pink as the single brand colour (the closest pink in the GOV.UK palette). Uses selected elements of the i.AI corporate brand (logo, typeface, colour) so products feel part of the corporate brand family, without copying ai.gov.uk exactly.
@@ -150,13 +217,40 @@ All three brands run the same kit functionality and differ by theme only.
 **Rationale.** GOV.UK Frontend's generic header is designed to be customised this way. One flexible template avoids building a frontend for every department. The i.AI logo works better on a light background.
 
 **Consequences.**
-- Branding guidance helps people choose a brand first, then shows how to apply it.
-- The kit site is i.AI-branded and is the live example of this decision. ai.gov.uk will look like the odd one out for now.
-- Pink must pass the contrast gate wherever it is used.
-- The external public page (IDR-008) keeps the GDS header and footer for every brand, a conscious exception for i.AI-branded products.
-- Departments may reject a header-only change and ask for their own design system; to be tested on the first departmental product.
+- A theme variant is an extra step for switching between brands
+- Components now need versioning to fit with all three themes - previously limited to generic header which was already made by GOV.UK
 
 **Open.** How users respond to pink, which has had internal pushback. Whether i.AI products keep standard blue links and green buttons. Who decides which brand a new product carries.
+
+### IDR-006 — Brand is the product name, header, service navigation, footer, typeface, brand colour and logo
+Status: ACCEPTED · Date: 6 October 2026 · Source: new; merges Draft ADR-019, Draft ADR-027, DS-003 and Draft IDR-013
+Supercedes IDR-003
+
+#### Context
+
+- Due to pink being added and new i.AI header, the service navigation needed a styling upgrade to fit with the brand.
+- In order to protect against further components needing variants, we have limited the branding decision to only include service navigation
+
+
+#### Decision
+
+Brand is a closed list of seven elements: the product name, header, service navigation, footer, typeface, brand colour and logo. Changing these is enough to move a product between the three brands. Nothing else counts as brand.
+
+*Typeface.*
+- i.AI-branded products use Inter, with the font stack Inter, Helvetica, Arial.
+- GOV.UK-branded products on the GOV.UK domain use GDS Transport through GOV.UK Frontend defaults, with no overrides and no other fallback.
+- Products not on the GOV.UK domain use GOV.UK Frontend's fallback stack (Helvetica, Arial).
+
+*Navigation.* The service navigation is styled by brand. What it contains, and any further navigation such as a sidebar or a customised top bar, is tailored to each product. Wider templates are acceptable where there is a good reason, such as complex tables or maps.
+
+**Consequences.**
+- The header, service navigation and footer components each need a version for each brand.
+- Inter adds a font download, and switching brand needs a layout check.
+
+**Open.**
+- Whether brand colour extends to links and buttons in i.AI-branded and departmental products.
+- The GDS Transport and crown licensing position for civil servant tools outside a GOV.UK service domain.
+- The typeface for departmental products.
 
 ---
 
@@ -232,147 +326,7 @@ Status: ACCEPTED · Date to confirm · Source: Draft ADR-029
 
 ## Component library
 
-Decisions recorded in the component-library repo are listed at the end of this section, not copied.
-
-### ADR-007 — We will develop our own component library based on GOV.UK Frontend
-Status: ACCEPTED · Date: 4 September 2026 · Source: DS-008 (design-system repo)
-
-**Summary.** We develop our own component library based on GOV.UK Frontend, published as an npm package for the languages used in i.AI and recommended by i.AI frontend engineers.
-
-### ADR-008 — Component library to start with HTML
-Status: ACCEPTED · Date: August 2026 · Source: Draft ADR-010
-
-**Decision.** Components start as pure HTML. New components must allow the markup to be copied and pasted, as GOV.UK Frontend does.
-
-**Rationale.** The engineering team preferred HTML. It allows simpler framework wrappers and continues how GOV.UK Frontend works.
-
-**Consequences.** Adding components probably needs frontend expertise, possibly helped by AI skills.
-
-**To confirm.** Whether the copy-and-paste route still applies alongside the npm packages.
-
-### ADR-009 — Single CSS and JS files that work with HTML as the basis of the component library ⚠
-Status: ACCEPTED · Date: 4 September 2026 · Source: DS-009 (design-system repo)
-
-**Summary.** Like GOV.UK Frontend, the library is based on single CSS and JS files that work with plain HTML, so it works in any framework that renders the right HTML.
-
-**Pending (ADR-011).** "Single files" fits both a bundled and an extensions-only package.
-
-### ADR-010 — Combine GOV.UK and i.AI CSS and JS into individual files ⚠
-Status: ACCEPTED in the draft; in question (ADR-011) · Date: August 2026 · Source: Draft ADR-012
-
-**Decision.** Combine the GOV.UK and i.AI CSS and JS into one file each.
-
-**Rationale.** Cuts installation from four steps to three, fixes import order, and avoids a GOV.UK version mismatch with i.AI extensions.
-
-**Consequences.** We update the combined files whenever GOV.UK Frontend changes.
-
-### ADR-011 — Does the frontend package bundle GOV.UK Frontend, or hold only the i.AI extensions?
-Status: TO DECIDE · Raised: 2 October 2026 · Source: Draft ADR-031
-
-**Context.** ADR-010 combines GOV.UK and i.AI files. CL-0002 holds only the i.AI extensions, with govuk-frontend as a peer dependency, and the code follows it. The kit site's own build combines them.
-
-**Options.** Extensions only (CL-0002) · Extensions only, plus a prebuilt combined file for plain-HTML products with no build step · Bundle govuk-frontend (ADR-010).
-
-**Trade-off.** Bundling gives a fixed import order and GOV.UK version, but i.AI must rebuild for every GOV.UK release. Extensions only lets teams take GOV.UK fixes directly, but they must import in the right order and use a compatible version (ADR-004).
-
-**Suggested owner.** Component library engineers.
-
-### ADR-012 — Lightweight framework-specific wrappers ⚠
-Status: ACCEPTED · Date: 4 September 2026 · Source: DS-010 (design-system repo)
-
-**Summary.** Lightweight framework wrappers sit on top of the shared CSS and JS, for React, Svelte, Solid.js and Web Components. Most products are in React, a few use Web Components and one uses Svelte; the frontend team recommends Solid.js as a slimmer alternative to React.
-
-**Pending (ADR-014).** CL-0003 and the code include Astro; the code has no Web Components package.
-
-### ADR-013 — We'll provide lightweight framework wrappers around plain HTML ⚠
-Status: ACCEPTED · Published on the site · Date: 29 September 2026 · Source: SITE-6
-
-**Summary.** Components are lightweight framework wrappers around plain HTML. Nunjucks was rejected because it is used in i.AI only for prototyping. Generating components in multiple frameworks was rejected as fragile. Supported frameworks: React, Svelte, Solid.js and Web Components.
-
-**Pending (ADR-014).** CL-0003 and the code include Astro; the code has no Web Components package.
-
-### ADR-014 — Which frameworks does the component library support?
-Status: TO DECIDE · Raised: 2 October 2026 · Source: Draft ADR-032
-
-| Source | React | Svelte | Solid | Web Components | Astro |
-|---|---|---|---|---|---|
-| ADR-012 (15 Sept) | ✓ | ✓ | ✓ | ✓ | – |
-| CL-0003 (18 Sept) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| ADR-013 (29 Sept, published) | ✓ | ✓ | ✓ | ✓ | – |
-| Code, packages/ (29 Sept) | ✓ | ✓ | ✓ | no package | ✓ |
-
-**Options.** Follow the code (React, Svelte, Solid, Astro) · Follow ADR-013 (React, Svelte, Solid, Web Components) · Support all five.
-
-**Suggested owner.** Component library engineers. Whatever is decided, ADR-012, ADR-013, CL-0003, CL-0004 and CL-0005 should then agree.
-
-### ADR-015 — Are i.AI projects built in Astro?
-Status: TO CONFIRM · Raised: 2 October 2026 · Source: Draft ADR-033
-
-**Context.** CL-0003 states "Projects in i.AI should be built in Astro". No decision records this, though the cookie cutter and the component gallery (CL-0004) are Astro projects.
-
-**Suggested owner.** Engineering, to confirm or remove. If confirmed, record when and by whom it was decided.
-
-### ADR-016 — Component library: import structure
-Status: ACCEPTED · Date: August 2026 · Source: Draft ADR-016
-
-**Decision.** In the framework libraries, content is passed as children rather than props. For example, a select is built from individual components:
-
-```jsx
-<FormControl fullWidth>
-  <InputLabel id="age-label">Age</InputLabel>
-  <Select labelId="age-label" id="age" value={age} onChange={handleChange}>
-    <MenuItem value={10}>Ten</MenuItem>
-    <MenuItem value={20}>Twenty</MenuItem>
-  </Select>
-</FormControl>
-```
-
-**Rationale.** This is how popular libraries such as Material UI and shadcn work, so it is intuitive and easier to adopt.
-
-**Consequences.** Components must be split up by hand and maintained that way.
-
-### ADR-017 — Which class prefix do i.AI additions use?
-Status: TO DECIDE · Raised: 2 October 2026 · Source: Draft ADR-034
-
-**Context.** CL-0007's i.AI variant uses `govuk-checkboxes--subtle`; CL-0008's new component uses `iai-toggle__*`. A `govuk-` prefix on i.AI additions risks clashing with future GOV.UK classes and makes the i.AI layer harder to strip at handover (ADR-003).
-
-**Options.** `iai-` for everything i.AI adds · `govuk-…--` for variants on GOV.UK components and `iai-` for new components, as a deliberate convention.
-
-**Suggested owner.** Component library engineers.
-
-### Recorded in the component-library repo
-
-See `docs/architecture/decisions/` in the component-library repo.
-
-| ID | Decision | Note |
-|---|---|---|
-| CL-0001 | Record architecture decisions | |
-| CL-0002 | One npm package for central CSS and JS ⚠ | Extensions only; in question (ADR-011) |
-| CL-0003 | Light framework packages ⚠ | Framework list pending (ADR-014, ADR-015) |
-| CL-0004 | Gallery folder for working in and testing components ⚠ | Framework count pending (ADR-014) |
-| CL-0005 | Test driven, agent assisted authoring ⚠ | Framework count pending (ADR-014) |
-
----
-
-## Testing and accessibility
-
-### Recorded in the component-library repo
-
-| ID | Decision | Note |
-|---|---|---|
-| CL-0006 | Match GOV.UK tests | Provides ADR-004's version check |
-| CL-0007 | i.AI variant tests ⚠ | Class prefix pending (ADR-017) |
-| CL-0008 | Match expected HTML tests for new components | |
-| CL-0009 | Behavioural Playwright tests for new components | |
-| CL-0010 | Visual regression tests | |
-| CL-0011 | Accessibility tests | Amended by ADR-018 |
-
-### ADR-018 — Components meet WCAG 2.2 AA
-Status: ACCEPTED · Date: 2 October 2026 · Amends CL-0011 · Source: Draft ADR-035
-
-**Decision.** Components meet WCAG 2.2 AA, the current requirement for UK public sector websites. Accessibility tests and the contribution guide test and state against that level.
-
-**Consequences.** CL-0011 and CONTRIBUTING.md need updating from WCAG 2.0. Axe covers only part of WCAG, so the accessibility reviewer (ADR-026) checks the rest.
+See [docs/architecture/decisions/ in the component-library repo](https://github.com/i-dot-ai/component-library/tree/main/docs/architecture/decisions).
 
 ---
 
@@ -442,7 +396,7 @@ Status: ACCEPTED · Date: 23 September 2026 · Source: Draft IDR-016
 
 ## Layout and navigation
 
-### IDR-005 — Horizontal layout option
+### IDR-007 — Horizontal layout option
 Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-009
 
 **Decision.** When linear navigation complicates the view and pushes content below the fold, use the side-navigation variant of the service navigation, or the two-pane layouts used in our products.
@@ -454,7 +408,7 @@ Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-009
 
 **Consequences.** A linear flow stays the default and may be the best option; switch only where needed. The simplicity principle should be stated in the kit's principles.
 
-### IDR-006 — Information density is solved per product through layout patterns
+### IDR-008 — Information density is solved per product through layout patterns
 Status: ACCEPTED · Date: 2 October 2026 · Source: Draft ADR-028
 
 **Decision.** Stock GOV.UK spacing stays the default. Where density causes a real problem in a product, it is solved as an answer to that pain point (ADR-003), using the horizontal layout (IDR-005) and product-specific navigation (IDR-002).
@@ -463,14 +417,14 @@ Status: ACCEPTED · Date: 2 October 2026 · Source: Draft ADR-028
 
 **Consequences.** GOV.UK-branded products stay visually identical to stock GOV.UK. Vertical spacing in complex tables still needs a pattern, with Consult as the test case.
 
-### IDR-007 — One thing per page in app-style products
+### IDR-9 — One thing per page in app-style products
 Status: TO DECIDE · Raised: 24 August 2026, reopened 2 October 2026 · Source: Draft ADR-030
 
 **Context.** One thing per page simplifies a flow for first-time users but loses context. In Extract, reviewing up to 100 TPOs one per page was unworkable. In Education, users needed lesson plans, conversation history and marking criteria together to answer questions.
 
 **Suggested owner.** Design.
 
-### IDR-008 — External public page and internal app structure
+### IDR-010 — External public page and internal app structure
 Status: ACCEPTED · Date: August 2026, scope confirmed October 2026 · Source: Draft IDR-012
 
 **Decision.** Each product has a publicly accessible, static HTML sign-in page describing the app, with privacy policy, user guidance and accessibility pages. It uses the classic GOV.UK look, with the GDS header and footer, for every brand. This is a conscious exception to IDR-003. The app itself sits behind it.
@@ -483,7 +437,7 @@ Status: ACCEPTED · Date: August 2026, scope confirmed October 2026 · Source: D
 
 ## Components
 
-### IDR-009 — Toggle: an accessible pattern with no disabled state
+### IDR-011— Toggle: an accessible pattern with no disabled state
 Status: ACCEPTED · Date: August 2026 · Source: merges Draft IDR-002 and Draft IDR-003
 
 **Decision.** The toggle is built on Kitty Giraudel's accessible toggle pattern (2021), with the Intelligence Community Design System (ICDS) as the closest precedent. It has no disabled state.
@@ -492,7 +446,7 @@ Status: ACCEPTED · Date: August 2026 · Source: merges Draft IDR-002 and Draft 
 
 **Consequences.** Attribution is owed, and accessibility claims must be re-tested, not assumed. Teams needing to show an unavailable option must omit the toggle or show static text plus explanation; the guidance needs to travel with the component.
 
-### IDR-010 — Card prominence and interactivity are independent axes
+### IDR-012 — Card prominence and interactivity are independent axes
 Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-005
 
 **Decision.** The card varies on two independent axes: prominence (visual weight) and interactivity (whether the whole card is clickable).
@@ -501,7 +455,7 @@ Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-005
 
 **Consequences.** Every visual property belongs to one axis only. The full combination matrix must be tested.
 
-### IDR-011 — Clickable cards fill on hover
+### IDR-013 — Clickable cards fill on hover
 Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-006
 
 **Decision.** Clickable cards are white at rest and fill with ink on hover, reversing the text out.
@@ -510,7 +464,7 @@ Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-006
 
 **Consequences.** Reversed text and focus-over-fill must pass contrast; focus-over-fill is untested. Touch and active states are undefined. Icons must reverse with the text.
 
-### IDR-012 — Card link treatment
+### IDR-4 — Card link treatment
 Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-007
 
 **Decision.** The heading link on a clickable card keeps its underline. Visited state is suppressed with `govuk-link--no-visited-state` in the markup.
@@ -521,7 +475,7 @@ Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-007
 
 **To check.** Whether "Layer 2" still means anything now the old brand categories have gone.
 
-### IDR-013 — Card icons are introduced in markup
+### IDR-015 — Card icons are introduced in markup
 Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-008
 
 **Decision.** The card icon is an optional slot filled with inline SVG in the markup.
@@ -530,7 +484,7 @@ Status: ACCEPTED · Date: August 2026 · Source: Draft IDR-008
 
 **Consequences.** Each team supplies its own SVG, so icons will vary until a kit icon set exists. Accessible naming or hiding sits with the consuming team.
 
-### IDR-014 — Subtle variants of input components
+### IDR-016 — Subtle variants of input components
 Status: ACCEPTED · Date: August 2026, condition added October 2026 · Source: Draft IDR-010
 
 **Decision.** Input components have subtle variants, built from existing GOV.UK styles (ADR-003), for actions to be found when needed rather than not to be missed.
@@ -539,7 +493,7 @@ Status: ACCEPTED · Date: August 2026, condition added October 2026 · Source: D
 
 **Consequences.** The site must explain when to use the subtle versions.
 
-### IDR-015 — Tertiary button built from existing styles
+### IDR-017 — Tertiary button built from existing styles
 Status: ACCEPTED · Date: 7 September 2026 · Source: Draft IDR-014
 
 **Decision.** Where a quieter action is needed, use a smaller, subtler tertiary button built from existing GOV.UK styles, rather than restyling the primary and secondary buttons.
