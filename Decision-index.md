@@ -108,7 +108,7 @@ Status: ACCEPTED · Date: 2 October 2026 · Amends ADR-020 · Source: Draft ADR-
 ## Brand
 
 ### IDR-001 -  The i.AI brand is a corporate brand and is not applied to product interfaces
-Status: SUPERSEDED ### IDR-004
+Status: SUPERSEDED (IDR-004)
 
 #### Context
 
@@ -124,7 +124,7 @@ accessible and trustworthy.
 We will not use the i.AI brand to brand the products we build.
 
 ### IDR-002 - Products are branded either GOV.UK or a government department
-Status: SUPERSEDED ### IDR-005
+Status: SUPERSEDED (IDR-005)
 
 #### Context
 
@@ -153,12 +153,11 @@ out more widely, rather than starting as GOV.UK.
 This allows us to take advantage of using the GOV.UK Frontend
 
 ### IDR-003 — Brand is the product name, header, font, brand colour and logo
-Status: SUPERSEDED ### IDR-004
+Status: SUPERSEDED (IDR-004)
 
 ## Context
 
-[IDR-002](#IDR-002---products-are-branded-either-gov.k-or-a-government-department) states that 
-we will need products that are branded either full GOV.UK or as a government 
+(IDR-002)states that we will need products that are branded either full GOV.UK or as a government 
 department.
 
 We therefore need to know how to switch between the different brands in a way 
@@ -178,7 +177,7 @@ product must **not**:
 
 ## Decision
 
-Brand is the prodcut name, header, font, brand colour and the logo. Changing 
+Brand is the product name, header, font, brand colour and the logo. Changing 
 these is enough to shift the two brands set out in [IDR-002](#IDR-002---products-are-branded-either-gov.k-or-a-government-department)
 
 ## Consequences
@@ -186,7 +185,7 @@ these is enough to shift the two brands set out in [IDR-002](#IDR-002---products
 This also allows us to use the GOV.UK Frontend for all our products.
 
 ### IDR-004 -  The i.AI brand colour will be used in our products
-Status: ACCEPTED ### superseddes IDR-001
+Status: ACCEPTED (supersedes IDR-001)
 
 #### Context
 
@@ -202,7 +201,7 @@ We **will** use the i.AI brand to brand the products we build.
 
 ### IDR-005 — Three brands: how each brand looks
 Status: ACCEPTED · Date: 4 and 23 September 2026, aligned 2 October 2026 · Source: Draft ADR-018
-Supercedes IDR-002
+Supersedes (IDR-002)
 
 **Context.** Products sat on an implicit spectrum from close to GOV.UK to far from it, with no shared vocabulary. Experimental products carrying the GOV.UK brand create reputational risk.
 
@@ -224,7 +223,7 @@ All three brands run the same kit functionality and differ by theme only.
 
 ### IDR-006 — Brand is the product name, header, service navigation, footer, typeface, brand colour and logo
 Status: ACCEPTED · Date: 6 October 2026 · Source: new; merges Draft ADR-019, Draft ADR-027, DS-003 and Draft IDR-013
-Supercedes IDR-003
+(Supersedes IDR-003)
 
 #### Context
 
